@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — BloodLink</title>
+  <meta name="description" content="Sign in to your BloodLink account to access your donor dashboard, track donations, and manage blood requests." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+
+  <script src="js/api.js"></script>
+  <script src="js/global.js"></script>
+</head>
+<body class="auth-page">
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-drop">🩸</span>
+        <span class="logo-text">Blood<span class="logo-accent">Link</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+
+
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline-sm active">Sign In</a>
+        <a href="register.html" class="btn-primary-sm">Register</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="auth-layout">
+    <!-- LEFT PANEL -->
+    <div class="auth-panel">
+      <div class="auth-panel-content">
+        <div class="ap-badge">🩸 BloodLink</div>
+        <h1 class="ap-title">Every Drop<br />Counts.</h1>
+        <p class="ap-sub">Join 48,000+ donors and help save lives in your community. Real-time blood network, instant matching, gamified rewards.</p>
+        <div class="ap-stats">
+          <div class="aps"><span class="aps-n">48K+</span><span class="aps-l">Donors</span></div>
+          <div class="aps"><span class="aps-n">347</span><span class="aps-l">Hospitals</span></div>
+          <div class="aps"><span class="aps-n">9,634</span><span class="aps-l">Lives Saved</span></div>
+        </div>
+        <div class="ap-testimonial">
+          <div class="apt-quote">"BloodLink found a match in 20 minutes. It saved my daughter's life."</div>
+          <div class="apt-author">— Priya Menon, Chennai</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="auth-form-side">
+      <div class="auth-form-container">
+        <h2 class="form-title">Welcome Back</h2>
+        <p class="form-subtitle">Sign in to your BloodLink account</p>
+
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <!-- Email Tab -->
+          <div class="tab-panel active" id="panelEmail">
+            <div class="field-group">
+              <label for="loginEmail">Email Address</label>
+              <div class="field-wrap">
+                <input type="email" id="loginEmail" name="email" autocomplete="username" placeholder="you@example.com" />
+              </div>
+              <span class="field-error" id="emailError"></span>
+            </div>
+            <div class="field-group">
+              <label for="loginPassword">Password</label>
+              <div class="field-wrap">
+                <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="••••••••" />
+                <button type="button" class="toggle-pass" id="togglePassword">Show</button>
+              </div>
+              <span class="field-error" id="passError"></span>
+            </div>
+          </div>
+
+          <!-- Phone Tab -->
+          <div class="tab-panel" id="panelPhone">
+            <div class="field-group">
+              <label for="loginPhone">Phone Number</label>
+              <div class="field-wrap">
+                <span class="field-icon">📱</span>
+                <input type="tel" id="loginPhone" placeholder="+91 98765 43210" autocomplete="tel" />
+              </div>
+              <button type="button" class="btn-otp" id="sendOtpBtn">Send OTP</button>
+            </div>
+            <div class="field-group" id="otpGroup" style="display:none">
+              <label for="loginOtp">Enter OTP</label>
+              <div class="otp-inputs">
+                <input type="text" maxlength="1" class="otp-digit" id="otp1" />
+                <input type="text" maxlength="1" class="otp-digit" id="otp2" />
+                <input type="text" maxlength="1" class="otp-digit" id="otp3" />
+                <input type="text" maxlength="1" class="otp-digit" id="otp4" />
+                <input type="text" maxlength="1" class="otp-digit" id="otp5" />
+                <input type="text" maxlength="1" class="otp-digit" id="otp6" />
+              </div>
+              <div class="otp-resend">Didn't get it? <button type="button" id="resendOtp">Resend OTP</button></div>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" /> Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+
+          <!-- CUSTOM CAPTCHA -->
+          <div class="custom-captcha-container">
+            <label for="captchaInput">Enter verification code</label>
+            <div class="captcha-flex">
+              <canvas id="captchaCanvas" width="150" height="50"></canvas>
+              <button type="button" id="refreshCaptcha" class="btn-refresh">↻</button>
+            </div>
+            <div class="field-wrap">
+              <input type="text" id="captchaInput" placeholder="Type letters/numbers" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-auth" id="loginBtn">
+            <span id="loginBtnText">Sign In</span>
+          </button>
+
+          <div class="form-options-minimal" style="margin-top:20px;text-align:center;font-size:0.85rem;color:var(--text-secondary)">
+            Protected by BloodLink Security System
+          </div>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="register.html" id="switchToRegister">Register Free →</a></p>
+
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules
+scratch
+functions
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+server/db/bloodlink.sqlite
+server/db/bloodlink.sqlite-shm
+server/db/bloodlink.sqlite-wal

@@ -1,0 +1,714 @@
+Hospital ID,Hospital Name,City,Login Email,Password
+1,"Apollo Main Hospital","Chennai",hosp_1@bloodlink.com,hospital123
+2,"Fortis Malar Hospital","Chennai",hosp_2@bloodlink.com,hospital123
+3,"MIOT International","Chennai",hosp_3@bloodlink.com,hospital123
+4,"SRMC Hospital","Chennai",hosp_4@bloodlink.com,hospital123
+5,"AIIMS New Delhi","Delhi",hosp_5@bloodlink.com,hospital123
+6,"Safdarjung Hospital","Delhi",hosp_6@bloodlink.com,hospital123
+7,"Max Super Speciality","Delhi",hosp_7@bloodlink.com,hospital123
+8,"Sir Ganga Ram Hospital","Delhi",hosp_8@bloodlink.com,hospital123
+9,"Tata Memorial Hospital","Mumbai",hosp_9@bloodlink.com,hospital123
+10,"Lilavati Hospital","Mumbai",hosp_10@bloodlink.com,hospital123
+11,"Kokilaben Hospital","Mumbai",hosp_11@bloodlink.com,hospital123
+12,"Nanavati Max Hospital","Mumbai",hosp_12@bloodlink.com,hospital123
+13,"Narayana Health","Bangalore",hosp_13@bloodlink.com,hospital123
+14,"Manipal Hospital","Bangalore",hosp_14@bloodlink.com,hospital123
+15,"St. John's Medical College","Bangalore",hosp_15@bloodlink.com,hospital123
+16,"Aster CMI Hospital","Bangalore",hosp_16@bloodlink.com,hospital123
+17,"Nizam's Institute of Medical Sciences","Hyderabad",hosp_17@bloodlink.com,hospital123
+18,"Yashoda Hospitals","Hyderabad",hosp_18@bloodlink.com,hospital123
+19,"Continental Hospitals","Hyderabad",hosp_19@bloodlink.com,hospital123
+20,"KIMS Hospital","Hyderabad",hosp_20@bloodlink.com,hospital123
+21,"CMC Vellore","Vellore",hosp_21@bloodlink.com,hospital123
+22,"Amrita Hospital","Kochi",hosp_22@bloodlink.com,hospital123
+23,"PGI Chandigarh","Chandigarh",hosp_23@bloodlink.com,hospital123
+24,"JIPMER","Puducherry",hosp_24@bloodlink.com,hospital123
+25,"Medanta The Medicity","Gurugram",hosp_25@bloodlink.com,hospital123
+26,"Artemis Hospital","Gurugram",hosp_26@bloodlink.com,hospital123
+27,"KGMU","Lucknow",hosp_27@bloodlink.com,hospital123
+28,"Sanjay Gandhi PGI","Lucknow",hosp_28@bloodlink.com,hospital123
+29,"Kolkata Medical College","Kolkata",hosp_29@bloodlink.com,hospital123
+30,"Peerless Hospital","Kolkata",hosp_30@bloodlink.com,hospital123
+31,"Ruby General Hospital","Kolkata",hosp_31@bloodlink.com,hospital123
+32,"Appasamy Hospital","Chennai",hosp_32@bloodlink.com,hospital123
+33,"Billroth Hospitals","Chennai",hosp_33@bloodlink.com,hospital123
+34,"Global Health City","Chennai",hosp_34@bloodlink.com,hospital123
+35,"Kauvery Hospital","Chennai",hosp_35@bloodlink.com,hospital123
+36,"Cloudnine Hospital","Bangalore",hosp_36@bloodlink.com,hospital123
+37,"Sakra World Hospital","Bangalore",hosp_37@bloodlink.com,hospital123
+38,"Rainbow Children Hospital","Hyderabad",hosp_38@bloodlink.com,hospital123
+39,"Sunshine Hospitals","Hyderabad",hosp_39@bloodlink.com,hospital123
+40,"Breach Candy Hospital","Mumbai",hosp_40@bloodlink.com,hospital123
+41,"Jaslok Hospital","Mumbai",hosp_41@bloodlink.com,hospital123
+42,"Saifee Hospital","Mumbai",hosp_42@bloodlink.com,hospital123
+43,"Wockhardt Hospitals","Mumbai",hosp_43@bloodlink.com,hospital123
+44,"Holy Family Hospital","Delhi",hosp_44@bloodlink.com,hospital123
+45,"Batra Hospital","Delhi",hosp_45@bloodlink.com,hospital123
+46,"Moolchand Hospital","Delhi",hosp_46@bloodlink.com,hospital123
+47,"Paras Hospital","Gurugram",hosp_47@bloodlink.com,hospital123
+48,"Apollo Gleneagles","Kolkata",hosp_48@bloodlink.com,hospital123
+49,"AMRI Hospitals","Kolkata",hosp_49@bloodlink.com,hospital123
+50,"KIMS Healthcare","Trivandrum",hosp_50@bloodlink.com,hospital123
+51,"Sree Chitra Tirunal","Trivandrum",hosp_51@bloodlink.com,hospital123
+52,"Rajagiri Hospital","Kochi",hosp_52@bloodlink.com,hospital123
+53,"Lakeshore Hospital","Kochi",hosp_53@bloodlink.com,hospital123
+54,"Apex Hospital","Jaipur",hosp_54@bloodlink.com,hospital123
+55,"SDM Hospital","Jaipur",hosp_55@bloodlink.com,hospital123
+56,"Sterling Hospitals","Ahmedabad",hosp_56@bloodlink.com,hospital123
+57,"Zydus Hospitals","Ahmedabad",hosp_57@bloodlink.com,hospital123
+58,"HCG Cancer Centre","Ahmedabad",hosp_58@bloodlink.com,hospital123
+59,"Sancheti Hospital","Pune",hosp_59@bloodlink.com,hospital123
+60,"Ruby Hall Clinic","Pune",hosp_60@bloodlink.com,hospital123
+61,"Noble Hospital","Pune",hosp_61@bloodlink.com,hospital123
+62,"Inlaks & Budhrani","Pune",hosp_62@bloodlink.com,hospital123
+63,"MGM New Bombay","Navi Mumbai",hosp_63@bloodlink.com,hospital123
+64,"Apollo Hospital Belapur","Navi Mumbai",hosp_64@bloodlink.com,hospital123
+65,"GSL Medical College","Rajahmundry",hosp_65@bloodlink.com,hospital123
+66,"Manipal Hospital Vijayawada","Vijayawada",hosp_66@bloodlink.com,hospital123
+67,"ASRAM Hospital","Eluru",hosp_67@bloodlink.com,hospital123
+68,"RIMS Kadapa","Kadapa",hosp_68@bloodlink.com,hospital123
+69,"SVIMS","Tirupati",hosp_69@bloodlink.com,hospital123
+70,"Apollo KH Hospital","Vellore",hosp_70@bloodlink.com,hospital123
+71,"Meenakshi Mission","Madurai",hosp_71@bloodlink.com,hospital123
+72,"Ganga Hospital","Coimbatore",hosp_72@bloodlink.com,hospital123
+73,"KG Hospital","Coimbatore",hosp_73@bloodlink.com,hospital123
+74,"Kovai Medical Center","Coimbatore",hosp_74@bloodlink.com,hospital123
+75,"G Kuppuswamy Naidu","Coimbatore",hosp_75@bloodlink.com,hospital123
+76,"Apollo Health City","Visakhapatnam",hosp_76@bloodlink.com,hospital123
+77,"SevenHills Hospital","Visakhapatnam",hosp_77@bloodlink.com,hospital123
+78,"Care Hospitals","Visakhapatnam",hosp_78@bloodlink.com,hospital123
+79,"Manipal Hospital","Vijayawada",hosp_79@bloodlink.com,hospital123
+80,"Ayush Hospitals","Vijayawada",hosp_80@bloodlink.com,hospital123
+81,"Ramesh Hospitals","Vijayawada",hosp_81@bloodlink.com,hospital123
+82,"KIMS-ICON Hospital","Visakhapatnam",hosp_82@bloodlink.com,hospital123
+83,"NRI General Hospital","Guntur",hosp_83@bloodlink.com,hospital123
+84,"Guntur City Hospital","Guntur",hosp_84@bloodlink.com,hospital123
+85,"Pinnamaneni Hospital","Vijayawada",hosp_85@bloodlink.com,hospital123
+86,"AIIMS Patna","Patna",hosp_86@bloodlink.com,hospital123
+87,"IGIMS Patna","Patna",hosp_87@bloodlink.com,hospital123
+88,"PMCH Patna","Patna",hosp_88@bloodlink.com,hospital123
+89,"Paras HMRI Hospital","Patna",hosp_89@bloodlink.com,hospital123
+90,"Ruban Memorial Hospital","Patna",hosp_90@bloodlink.com,hospital123
+91,"Kurji Holy Family","Patna",hosp_91@bloodlink.com,hospital123
+92,"Ford Hospital","Patna",hosp_92@bloodlink.com,hospital123
+93,"MGM Medical College","Kishanganj",hosp_93@bloodlink.com,hospital123
+94,"Anugrah Narayan College","Gaya",hosp_94@bloodlink.com,hospital123
+95,"Fortis Escorts","Jaipur",hosp_95@bloodlink.com,hospital123
+96,"Narayana Multispeciality","Jaipur",hosp_96@bloodlink.com,hospital123
+97,"Eternal Hospital","Jaipur",hosp_97@bloodlink.com,hospital123
+98,"CK Birla Hospitals","Jaipur",hosp_98@bloodlink.com,hospital123
+99,"Shelby Hospital","Ahmedabad",hosp_99@bloodlink.com,hospital123
+100,"Apollo Hospitals CV Center","Ahmedabad",hosp_100@bloodlink.com,hospital123
+101,"CIMS Hospital","Ahmedabad",hosp_101@bloodlink.com,hospital123
+102,"Kasturba Hospital","Manipal",hosp_102@bloodlink.com,hospital123
+103,"Father Muller Medical College","Mangalore",hosp_103@bloodlink.com,hospital123
+104,"A.J. Hospital","Mangalore",hosp_104@bloodlink.com,hospital123
+105,"KMC Hospital","Mangalore",hosp_105@bloodlink.com,hospital123
+106,"Fortis Hospital","Mohali",hosp_106@bloodlink.com,hospital123
+107,"Max Super Speciality","Mohali",hosp_107@bloodlink.com,hospital123
+108,"Ivy Hospital","Mohali",hosp_108@bloodlink.com,hospital123
+109,"Dayanand Medical College","Ludhiana",hosp_109@bloodlink.com,hospital123
+110,"Christian Medical College","Ludhiana",hosp_110@bloodlink.com,hospital123
+111,"Hero DMC Heart Institute","Ludhiana",hosp_111@bloodlink.com,hospital123
+112,"Govt Medical College","Amritsar",hosp_112@bloodlink.com,hospital123
+113,"Fortis Hospital","Amritsar",hosp_113@bloodlink.com,hospital123
+114,"Escorts Heart Institute","Faridabad",hosp_114@bloodlink.com,hospital123
+115,"Asian Institute of Medical Sciences","Faridabad",hosp_115@bloodlink.com,hospital123
+116,"Metro Hospital","Faridabad",hosp_116@bloodlink.com,hospital123
+117,"Regency Hospital","Kanpur",hosp_117@bloodlink.com,hospital123
+118,"Rama Hospital","Kanpur",hosp_118@bloodlink.com,hospital123
+119,"Ganesh Shankar Vidyarthi","Kanpur",hosp_119@bloodlink.com,hospital123
+120,"Sahara Hospital","Lucknow",hosp_120@bloodlink.com,hospital123
+121,"Vivekananda Polyclinic","Lucknow",hosp_121@bloodlink.com,hospital123
+122,"Era's Lucknow Medical College","Lucknow",hosp_122@bloodlink.com,hospital123
+123,"Medanta Lucknow","Lucknow",hosp_123@bloodlink.com,hospital123
+124,"KGMU Trauma Centre","Lucknow",hosp_124@bloodlink.com,hospital123
+125,"Dr. Ram Manohar Lohia","Lucknow",hosp_125@bloodlink.com,hospital123
+126,"Heritage Hospital","Varanasi",hosp_126@bloodlink.com,hospital123
+127,"BHU Sir Sunderlal Hospital","Varanasi",hosp_127@bloodlink.com,hospital123
+128,"Popular Hospital","Varanasi",hosp_128@bloodlink.com,hospital123
+129,"Indraprastha Apollo","Delhi",hosp_129@bloodlink.com,hospital123
+130,"BLK-Max Super Speciality","Delhi",hosp_130@bloodlink.com,hospital123
+131,"St. Stephen's Hospital","Delhi",hosp_131@bloodlink.com,hospital123
+132,"Ram Manohar Lohia Hospital","Delhi",hosp_132@bloodlink.com,hospital123
+133,"Kalawati Saran Children","Delhi",hosp_133@bloodlink.com,hospital123
+134,"Apollo Reach Hospital","Nellore",hosp_134@bloodlink.com,hospital123
+135,"Narayana Medical College","Nellore",hosp_135@bloodlink.com,hospital123
+136,"Medicover Hospitals","Nellore",hosp_136@bloodlink.com,hospital123
+137,"Simhapuri Hospitals","Nellore",hosp_137@bloodlink.com,hospital123
+138,"Government General Hospital","Kakinada",hosp_138@bloodlink.com,hospital123
+139,"Apollo Hospitals","Kakinada",hosp_139@bloodlink.com,hospital123
+140,"GSL General Hospital","Rajahmundry",hosp_140@bloodlink.com,hospital123
+141,"Apollo Hospitals","Vizag",hosp_141@bloodlink.com,hospital123
+142,"Indus Hospitals","Vizag",hosp_142@bloodlink.com,hospital123
+143,"Lazarus Hospital","Vizag",hosp_143@bloodlink.com,hospital123
+144,"Visakha Institute of Medical Sciences","Vizag",hosp_144@bloodlink.com,hospital123
+145,"VIMS Tirupati","Tirupati",hosp_145@bloodlink.com,hospital123
+146,"SVRR Govt Hospital","Tirupati",hosp_146@bloodlink.com,hospital123
+147,"TATA Main Hospital","Jamshedpur",hosp_147@bloodlink.com,hospital123
+148,"Brahmananda Narayana","Jamshedpur",hosp_148@bloodlink.com,hospital123
+149,"Kantipur Medical College","Nepal",hosp_149@bloodlink.com,hospital123
+150,"Rajendra Institute of Medical Sciences","Ranchi",hosp_150@bloodlink.com,hospital123
+151,"Abdur Razzaque Ansari Hospital","Ranchi",hosp_151@bloodlink.com,hospital123
+152,"Bokaro General Hospital","Bokaro",hosp_152@bloodlink.com,hospital123
+153,"Meherbai Tata Memorial","Jamshedpur",hosp_153@bloodlink.com,hospital123
+154,"Kantipur Hospital","Kathmandu",hosp_154@bloodlink.com,hospital123
+155,"GMCH Guwahati","Guwahati",hosp_155@bloodlink.com,hospital123
+156,"Apollo International","Guwahati",hosp_156@bloodlink.com,hospital123
+157,"GNRC Hospital","Guwahati",hosp_157@bloodlink.com,hospital123
+158,"NEIGRIHMS","Shillong",hosp_158@bloodlink.com,hospital123
+159,"Nazareth Hospital","Shillong",hosp_159@bloodlink.com,hospital123
+160,"RIMS Imphal","Imphal",hosp_160@bloodlink.com,hospital123
+161,"Shija Hospitals","Imphal",hosp_161@bloodlink.com,hospital123
+162,"AGMC Agartala","Agartala",hosp_162@bloodlink.com,hospital123
+163,"TMC Agartala","Agartala",hosp_163@bloodlink.com,hospital123
+164,"STNM Hospital","Gangtok",hosp_164@bloodlink.com,hospital123
+165,"Naga Hospital","Kohima",hosp_165@bloodlink.com,hospital123
+166,"Civil Hospital Itanagar","Itanagar",hosp_166@bloodlink.com,hospital123
+167,"Civil Hospital Aizawl","Aizawl",hosp_167@bloodlink.com,hospital123
+168,"AIIMS Bhubaneswar","Bhubaneswar",hosp_168@bloodlink.com,hospital123
+169,"KIMS Hospital","Bhubaneswar",hosp_169@bloodlink.com,hospital123
+170,"AMRI Bhubaneswar","Bhubaneswar",hosp_170@bloodlink.com,hospital123
+171,"Sum Hospital","Bhubaneswar",hosp_171@bloodlink.com,hospital123
+172,"Care Hospitals","Bhubaneswar",hosp_172@bloodlink.com,hospital123
+173,"AIIMS Rishikesh","Rishikesh",hosp_173@bloodlink.com,hospital123
+174,"Jolly Grant Hospital","Dehradun",hosp_174@bloodlink.com,hospital123
+175,"Max Super Speciality","Dehradun",hosp_175@bloodlink.com,hospital123
+176,"Goa Medical College","Panaji",hosp_176@bloodlink.com,hospital123
+177,"Manipal Hospital Goa","Panaji",hosp_177@bloodlink.com,hospital123
+178,"Healthway Hospital","Panaji",hosp_178@bloodlink.com,hospital123
+179,"AIIMS Raipur","Raipur",hosp_179@bloodlink.com,hospital123
+180,"Ramkrishna Care","Raipur",hosp_180@bloodlink.com,hospital123
+181,"Balco Hospital","Raipur",hosp_181@bloodlink.com,hospital123
+182,"Global Hospital","Hyderabad",hosp_182@bloodlink.com,hospital123
+183,"Star Hospitals","Hyderabad",hosp_183@bloodlink.com,hospital123
+184,"Omega Hospitals","Hyderabad",hosp_184@bloodlink.com,hospital123
+185,"Apollo Specialty","Madurai",hosp_185@bloodlink.com,hospital123
+186,"Vadamalayan Hospitals","Madurai",hosp_186@bloodlink.com,hospital123
+187,"Grace Kennett","Madurai",hosp_187@bloodlink.com,hospital123
+188,"Christian Medical College","Vellore",hosp_188@bloodlink.com,hospital123
+189,"Ganga Spine Injury","Coimbatore",hosp_189@bloodlink.com,hospital123
+190,"Royal Care Hospital","Coimbatore",hosp_190@bloodlink.com,hospital123
+191,"Sree Gokulam Hospital","Salem",hosp_191@bloodlink.com,hospital123
+192,"Manipal Hospital","Salem",hosp_192@bloodlink.com,hospital123
+193,"SIPS Hospital","Lucknow",hosp_193@bloodlink.com,hospital123
+194,"Indira Gandhi Memorial","Patna",hosp_194@bloodlink.com,hospital123
+195,"Mediversal Hospital","Patna",hosp_195@bloodlink.com,hospital123
+196,"Ford Hospital & Research","Patna",hosp_196@bloodlink.com,hospital123
+197,"Highland Hospital","Thane",hosp_197@bloodlink.com,hospital123
+198,"Jupiter Hospital","Thane",hosp_198@bloodlink.com,hospital123
+199,"Horizon Hospital","Thane",hosp_199@bloodlink.com,hospital123
+200,"Kasturba Hospital","Manipal",hosp_200@bloodlink.com,hospital123
+201,"Father Muller","Mangalore",hosp_201@bloodlink.com,hospital123
+202,"AJ Hospital","Mangalore",hosp_202@bloodlink.com,hospital123
+203,"KMC Hospital","Mangalore",hosp_203@bloodlink.com,hospital123
+204,"JSS Hospital","Mysuru",hosp_204@bloodlink.com,hospital123
+205,"Columbia Asia","Mysuru",hosp_205@bloodlink.com,hospital123
+206,"Apollo BGS","Mysuru",hosp_206@bloodlink.com,hospital123
+207,"Aster MIMS","Calicut",hosp_207@bloodlink.com,hospital123
+208,"Baby Memorial","Calicut",hosp_208@bloodlink.com,hospital123
+209,"Meitra Hospital","Calicut",hosp_209@bloodlink.com,hospital123
+210,"KIMS Healthcare","Trivandrum",hosp_210@bloodlink.com,hospital123
+211,"Medical Trust","Kochi",hosp_211@bloodlink.com,hospital123
+212,"Lourdes Hospital","Kochi",hosp_212@bloodlink.com,hospital123
+213,"Amrita Hospital","Kochi",hosp_213@bloodlink.com,hospital123
+214,"Jubilee Mission","Thrissur",hosp_214@bloodlink.com,hospital123
+215,"West Fort","Thrissur",hosp_215@bloodlink.com,hospital123
+216,"Pushpagiri Hospital","Tiruvalla",hosp_216@bloodlink.com,hospital123
+217,"VIMS Hospital","Vijayawada",hosp_217@bloodlink.com,hospital123
+218,"Manipal Hospital","Vijayawada",hosp_218@bloodlink.com,hospital123
+219,"Rainbow Childrens","Vijayawada",hosp_219@bloodlink.com,hospital123
+220,"SevenHills Hospital","Visakhapatnam",hosp_220@bloodlink.com,hospital123
+221,"Indus Hospital","Visakhapatnam",hosp_221@bloodlink.com,hospital123
+222,"Care Hospitals","Visakhapatnam",hosp_222@bloodlink.com,hospital123
+223,"ASRAM Hospital","Eluru",hosp_223@bloodlink.com,hospital123
+224,"Ramesh Hospital","Guntur",hosp_224@bloodlink.com,hospital123
+225,"Lalitha Super specialty","Guntur",hosp_225@bloodlink.com,hospital123
+226,"SVRR Hospital","Tirupati",hosp_226@bloodlink.com,hospital123
+227,"BIRRD Hospital","Tirupati",hosp_227@bloodlink.com,hospital123
+228,"Simhapuri Hospital","Nellore",hosp_228@bloodlink.com,hospital123
+229,"Medicover Hospital","Nellore",hosp_229@bloodlink.com,hospital123
+230,"St. John's Hospital","Anantapur",hosp_230@bloodlink.com,hospital123
+231,"Kims Saveera","Anantapur",hosp_231@bloodlink.com,hospital123
+232,"Kurnool City Hospital","Kurnool",hosp_232@bloodlink.com,hospital123
+233,"Shanti Ram Hospital","Kurnool",hosp_233@bloodlink.com,hospital123
+234,"RIMS Kadapa","Kadapa",hosp_234@bloodlink.com,hospital123
+235,"Yashoda Hospital","Kadapa",hosp_235@bloodlink.com,hospital123
+236,"Apollo Reach","Karimnagar",hosp_236@bloodlink.com,hospital123
+237,"Chalmeda Anand Rao","Karimnagar",hosp_237@bloodlink.com,hospital123
+238,"MGM Hospital","Warangal",hosp_238@bloodlink.com,hospital123
+239,"Rohini Hospital","Warangal",hosp_239@bloodlink.com,hospital123
+240,"Maxcure Hospital","Nizamabad",hosp_240@bloodlink.com,hospital123
+241,"Indur Cancer Hospital","Nizamabad",hosp_241@bloodlink.com,hospital123
+242,"TATA Memorial","Kolkata",hosp_242@bloodlink.com,hospital123
+243,"Ruby General","Kolkata",hosp_243@bloodlink.com,hospital123
+244,"Desun Hospital","Kolkata",hosp_244@bloodlink.com,hospital123
+245,"BM Birla Heart","Kolkata",hosp_245@bloodlink.com,hospital123
+246,"Medica Superspecialty","Kolkata",hosp_246@bloodlink.com,hospital123
+247,"Health World","Durgapur",hosp_247@bloodlink.com,hospital123
+248,"Mission Hospital","Durgapur",hosp_248@bloodlink.com,hospital123
+249,"Neotia Getwel","Siliguri",hosp_249@bloodlink.com,hospital123
+250,"Anandaloke Hospital","Siliguri",hosp_250@bloodlink.com,hospital123
+251,"North Bengal Medical","Siliguri",hosp_251@bloodlink.com,hospital123
+252,"Ispat General","Rourkela",hosp_252@bloodlink.com,hospital123
+253,"JP Hospital","Rourkela",hosp_253@bloodlink.com,hospital123
+254,"VIMSAR Burla","Sambalpur",hosp_254@bloodlink.com,hospital123
+255,"Vikash Hospital","Sambalpur",hosp_255@bloodlink.com,hospital123
+256,"Mkcg Medical","Berhampur",hosp_256@bloodlink.com,hospital123
+257,"Amit Hospital","Berhampur",hosp_257@bloodlink.com,hospital123
+258,"Christian Medical","Ludhiana",hosp_258@bloodlink.com,hospital123
+259,"Dayanand Medical","Ludhiana",hosp_259@bloodlink.com,hospital123
+260,"Fortis Ludhiana","Ludhiana",hosp_260@bloodlink.com,hospital123
+261,"SPS Hospital","Ludhiana",hosp_261@bloodlink.com,hospital123
+262,"Ivy Hospital","Amritsar",hosp_262@bloodlink.com,hospital123
+263,"Amandeep Hospital","Amritsar",hosp_263@bloodlink.com,hospital123
+264,"Sacred Heart","Jalandhar",hosp_264@bloodlink.com,hospital123
+265,"Capitol Hospital","Jalandhar",hosp_265@bloodlink.com,hospital123
+266,"Regency Hospital","Kanpur",hosp_266@bloodlink.com,hospital123
+267,"Apollo Spectra","Kanpur",hosp_267@bloodlink.com,hospital123
+268,"Mariampur Hospital","Kanpur",hosp_268@bloodlink.com,hospital123
+269,"Heritage Hospital","Varanasi",hosp_269@bloodlink.com,hospital123
+270,"Apex Hospital","Varanasi",hosp_270@bloodlink.com,hospital123
+271,"Popular Hospital","Varanasi",hosp_271@bloodlink.com,hospital123
+272,"Medanta Lucknow","Lucknow",hosp_272@bloodlink.com,hospital123
+273,"Javitri Hospital","Lucknow",hosp_273@bloodlink.com,hospital123
+274,"Chandan Hospital","Lucknow",hosp_274@bloodlink.com,hospital123
+275,"Shanti Mukand","Delhi",hosp_275@bloodlink.com,hospital123
+276,"Jaipur Golden","Delhi",hosp_276@bloodlink.com,hospital123
+277,"Venkateshwar","Delhi",hosp_277@bloodlink.com,hospital123
+278,"Holy Family","Delhi",hosp_278@bloodlink.com,hospital123
+279,"Sant Parmanand","Delhi",hosp_279@bloodlink.com,hospital123
+280,"Fortis Escorts","Noida",hosp_280@bloodlink.com,hospital123
+281,"Metro Hospital","Noida",hosp_281@bloodlink.com,hospital123
+282,"Kailash Hospital","Noida",hosp_282@bloodlink.com,hospital123
+283,"Yashoda Hospital","Ghaziabad",hosp_283@bloodlink.com,hospital123
+284,"Max Super","Ghaziabad",hosp_284@bloodlink.com,hospital123
+285,"Prashanth Hospital","Chennai",hosp_285@bloodlink.com,hospital123
+286,"Kauvery Hospital","Chennai",hosp_286@bloodlink.com,hospital123
+287,"Chettinad Health","Chennai",hosp_287@bloodlink.com,hospital123
+288,"Rajah Muthiah","Chidambaram",hosp_288@bloodlink.com,hospital123
+289,"Mahatma Gandhi Medical","Pondicherry",hosp_289@bloodlink.com,hospital123
+290,"PIMS Hospital","Pondicherry",hosp_290@bloodlink.com,hospital123
+291,"JIPMER","Pondicherry",hosp_291@bloodlink.com,hospital123
+292,"Gitanjali Hospital","Trichy",hosp_292@bloodlink.com,hospital123
+293,"KMC Hospital","Trichy",hosp_293@bloodlink.com,hospital123
+294,"Frontier Lifeline","Chennai",hosp_294@bloodlink.com,hospital123
+295,"SRM Medical College","Kattankulathur",hosp_295@bloodlink.com,hospital123
+296,"Saveetha Medical","Thandalam",hosp_296@bloodlink.com,hospital123
+297,"Balaji Medical","Chennai",hosp_297@bloodlink.com,hospital123
+298,"St. Thomas Hospital","Chennai",hosp_298@bloodlink.com,hospital123
+299,"Hindu Mission","Chennai",hosp_299@bloodlink.com,hospital123
+300,"Sree Balaji","Chennai",hosp_300@bloodlink.com,hospital123
+301,"Global Health City","Chennai",hosp_301@bloodlink.com,hospital123
+302,"Deepam Hospital","Chennai",hosp_302@bloodlink.com,hospital123
+303,"Parvathy Hospital","Chennai",hosp_303@bloodlink.com,hospital123
+304,"Mehta Hospital","Chennai",hosp_304@bloodlink.com,hospital123
+305,"Billroth Hospital","Chennai",hosp_305@bloodlink.com,hospital123
+306,"Vijaya Hospital","Chennai",hosp_306@bloodlink.com,hospital123
+307,"Sundaram Medical","Chennai",hosp_307@bloodlink.com,hospital123
+308,"SIMS Hospital","Chennai",hosp_308@bloodlink.com,hospital123
+309,"Malar Hospital","Chennai",hosp_309@bloodlink.com,hospital123
+310,"Dr. Kamakshi","Chennai",hosp_310@bloodlink.com,hospital123
+311,"Lifeline Hospital","Chennai",hosp_311@bloodlink.com,hospital123
+312,"Childs Trust","Chennai",hosp_312@bloodlink.com,hospital123
+313,"Sooriya Hospital","Chennai",hosp_313@bloodlink.com,hospital123
+314,"Devi Hospital","Chennai",hosp_314@bloodlink.com,hospital123
+315,"Hande Hospital","Chennai",hosp_315@bloodlink.com,hospital123
+316,"Kumaran Hospital","Chennai",hosp_316@bloodlink.com,hospital123
+317,"K.J. Hospital","Chennai",hosp_317@bloodlink.com,hospital123
+318,"G.R. Hospital","Chennai",hosp_318@bloodlink.com,hospital123
+319,"Soundarapandian Bone","Chennai",hosp_319@bloodlink.com,hospital123
+320,"Rajiv Gandhi General","Chennai",hosp_320@bloodlink.com,hospital123
+321,"Stanley Medical","Chennai",hosp_321@bloodlink.com,hospital123
+322,"Kilpauk Medical","Chennai",hosp_322@bloodlink.com,hospital123
+323,"Royapettah Hospital","Chennai",hosp_323@bloodlink.com,hospital123
+324,"Kasthurba Hospital","Chennai",hosp_324@bloodlink.com,hospital123
+325,"Kanyakumari Medical","Nagercoil",hosp_325@bloodlink.com,hospital123
+326,"Bethany Hospital","Thane",hosp_326@bloodlink.com,hospital123
+327,"Currae Hospital","Thane",hosp_327@bloodlink.com,hospital123
+328,"Kaushalya Medical","Thane",hosp_328@bloodlink.com,hospital123
+329,"Titan Hospital","Thane",hosp_329@bloodlink.com,hospital123
+330,"Vedant Hospital","Thane",hosp_330@bloodlink.com,hospital123
+331,"Suraj Hospital","Thane",hosp_331@bloodlink.com,hospital123
+332,"Lifeline Medical","Thane",hosp_332@bloodlink.com,hospital123
+333,"Bhakti Vedant","Thane",hosp_333@bloodlink.com,hospital123
+334,"Orbit Hospital","Thane",hosp_334@bloodlink.com,hospital123
+335,"Icon Hospital","Thane",hosp_335@bloodlink.com,hospital123
+336,"Neon Hospital","Thane",hosp_336@bloodlink.com,hospital123
+337,"Fortis Kalyan","Thane",hosp_337@bloodlink.com,hospital123
+338,"Meera Hospital","Thane",hosp_338@bloodlink.com,hospital123
+339,"Sridevi Hospital","Thane",hosp_339@bloodlink.com,hospital123
+340,"Sparsh Hospital","Thane",hosp_340@bloodlink.com,hospital123
+341,"Shree Hospital","Thane",hosp_341@bloodlink.com,hospital123
+342,"AIMS Hospital","Thane",hosp_342@bloodlink.com,hospital123
+343,"RR Hospital","Thane",hosp_343@bloodlink.com,hospital123
+344,"Metro Hospital","Ahmedabad",hosp_344@bloodlink.com,hospital123
+345,"SAL Hospital","Ahmedabad",hosp_345@bloodlink.com,hospital123
+346,"Sterling Hospital","Ahmedabad",hosp_346@bloodlink.com,hospital123
+347,"HCG Cancer","Ahmedabad",hosp_347@bloodlink.com,hospital123
+348,"CIMS Hospital","Ahmedabad",hosp_348@bloodlink.com,hospital123
+349,"Shalby Hospital","Ahmedabad",hosp_349@bloodlink.com,hospital123
+350,"Narayan Healthcare","Ahmedabad",hosp_350@bloodlink.com,hospital123
+351,"GCS Medical","Ahmedabad",hosp_351@bloodlink.com,hospital123
+352,"Rajasthan Hospital","Ahmedabad",hosp_352@bloodlink.com,hospital123
+353,"K.D. Hospital","Ahmedabad",hosp_353@bloodlink.com,hospital123
+354,"Trust Hospital","Kakinada",hosp_354@bloodlink.com,hospital123
+355,"Apollo Kakinada","Kakinada",hosp_355@bloodlink.com,hospital123
+356,"Inlaks Hospital","Rajahmundry",hosp_356@bloodlink.com,hospital123
+357,"Apex Hospital","Rajahmundry",hosp_357@bloodlink.com,hospital123
+358,"Sunrise Hospital","Vijayawada",hosp_358@bloodlink.com,hospital123
+359,"Liberty Hospital","Vijayawada",hosp_359@bloodlink.com,hospital123
+360,"Capital Hospital","Vijayawada",hosp_360@bloodlink.com,hospital123
+361,"City Hospital","Guntur",hosp_361@bloodlink.com,hospital123
+362,"Srujana Hospital","Guntur",hosp_362@bloodlink.com,hospital123
+363,"St. Joseph General","Guntur",hosp_363@bloodlink.com,hospital123
+364,"People's Hospital","Nellore",hosp_364@bloodlink.com,hospital123
+365,"Vijaya Care","Nellore",hosp_365@bloodlink.com,hospital123
+366,"Narayana Medical College","Nellore",hosp_366@bloodlink.com,hospital123
+367,"Vamsi Hospital","Kurnool",hosp_367@bloodlink.com,hospital123
+368,"Omega Hospital","Kurnool",hosp_368@bloodlink.com,hospital123
+369,"Gowri Gopal Hospital","Kurnool",hosp_369@bloodlink.com,hospital123
+370,"Kims Saveera","Anantapur",hosp_370@bloodlink.com,hospital123
+371,"Deepak Hospital","Anantapur",hosp_371@bloodlink.com,hospital123
+372,"Nallamada Hospital","Anantapur",hosp_372@bloodlink.com,hospital123
+373,"RIMS Ongole","Ongole",hosp_373@bloodlink.com,hospital123
+374,"Sanghamitra Hospital","Ongole",hosp_374@bloodlink.com,hospital123
+375,"Modern Hospital","Chittoor",hosp_375@bloodlink.com,hospital123
+376,"Apollo Chittoor","Chittoor",hosp_376@bloodlink.com,hospital123
+377,"SVIMS Tirupati","Tirupati",hosp_377@bloodlink.com,hospital123
+378,"Pragna Hospital","Tirupati",hosp_378@bloodlink.com,hospital123
+379,"Yashoda Hospital","Kadapa",hosp_379@bloodlink.com,hospital123
+380,"Fathima Medical College","Kadapa",hosp_380@bloodlink.com,hospital123
+381,"Sanjeevani Hospital","Vizianagaram",hosp_381@bloodlink.com,hospital123
+382,"RIMS Srikakulam","Srikakulam",hosp_382@bloodlink.com,hospital123
+383,"Amrutha Hospital","Eluru",hosp_383@bloodlink.com,hospital123
+384,"Govt General Hospital","Machilipatnam",hosp_384@bloodlink.com,hospital123
+385,"PMCH Patna","Patna",hosp_385@bloodlink.com,hospital123
+386,"Paras HMRI","Patna",hosp_386@bloodlink.com,hospital123
+387,"Kurji Holy Family","Patna",hosp_387@bloodlink.com,hospital123
+388,"Ruban Memorial","Patna",hosp_388@bloodlink.com,hospital123
+389,"Anup Institute","Patna",hosp_389@bloodlink.com,hospital123
+390,"Ford Hospital","Patna",hosp_390@bloodlink.com,hospital123
+391,"Vatsalya Hospital","Gaya",hosp_391@bloodlink.com,hospital123
+392,"Anugrah Narayan Medical","Gaya",hosp_392@bloodlink.com,hospital123
+393,"JLN Medical College","Bhagalpur",hosp_393@bloodlink.com,hospital123
+394,"Saraswati Hospital","Bhagalpur",hosp_394@bloodlink.com,hospital123
+395,"SK Medical College","Muzaffarpur",hosp_395@bloodlink.com,hospital123
+396,"Prashant Memorial","Muzaffarpur",hosp_396@bloodlink.com,hospital123
+397,"MGM Medical College","Kishanganj",hosp_397@bloodlink.com,hospital123
+398,"Purnia City Hospital","Purnia",hosp_398@bloodlink.com,hospital123
+399,"Darbhanga Medical College","Darbhanga",hosp_399@bloodlink.com,hospital123
+400,"Arrah Sadar","Arrah",hosp_400@bloodlink.com,hospital123
+401,"Begusarai Govt Hospital","Begusarai",hosp_401@bloodlink.com,hospital123
+402,"Munger Sadar","Munger",hosp_402@bloodlink.com,hospital123
+403,"Sasaram Govt Hospital","Sasaram",hosp_403@bloodlink.com,hospital123
+404,"Sipaya Civil Hospital","Gopalganj",hosp_404@bloodlink.com,hospital123
+405,"Victoria Hospital","Bangalore",hosp_405@bloodlink.com,hospital123
+406,"Bowring Hospital","Bangalore",hosp_406@bloodlink.com,hospital123
+407,"Mallya Hospital","Bangalore",hosp_407@bloodlink.com,hospital123
+408,"Fortis Cunningham","Bangalore",hosp_408@bloodlink.com,hospital123
+409,"BGS Global","Bangalore",hosp_409@bloodlink.com,hospital123
+410,"Lilavati Hospital","Mumbai",hosp_410@bloodlink.com,hospital123
+411,"Jaslok Hospital","Mumbai",hosp_411@bloodlink.com,hospital123
+412,"Saifee Hospital","Mumbai",hosp_412@bloodlink.com,hospital123
+413," Breach Candy","Mumbai",hosp_413@bloodlink.com,hospital123
+414,"Inlaks Gen","Mumbai",hosp_414@bloodlink.com,hospital123
+415,"Jehangir Hospital","Pune",hosp_415@bloodlink.com,hospital123
+416,"Deenanath Mangeshkar","Pune",hosp_416@bloodlink.com,hospital123
+417,"Ruby Hall Clinic","Pune",hosp_417@bloodlink.com,hospital123
+418,"Aditya Birla Memorial","Pune",hosp_418@bloodlink.com,hospital123
+419,"Sancheti Hospital","Pune",hosp_419@bloodlink.com,hospital123
+420,"CMC Vellore","Vellore",hosp_420@bloodlink.com,hospital123
+421,"Ganga Hospital","Coimbatore",hosp_421@bloodlink.com,hospital123
+422,"PSG Hospital","Coimbatore",hosp_422@bloodlink.com,hospital123
+423,"Sree Gokulam","Salem",hosp_423@bloodlink.com,hospital123
+424,"Vinayaka Mission","Salem",hosp_424@bloodlink.com,hospital123
+425,"Meenakshi Mission","Madurai",hosp_425@bloodlink.com,hospital123
+426,"Frontier Lifeline","Chennai",hosp_426@bloodlink.com,hospital123
+427,"Sundaram Medical","Chennai",hosp_427@bloodlink.com,hospital123
+428,"Global Health City","Chennai",hosp_428@bloodlink.com,hospital123
+429,"KMCH Hospital","Coimbatore",hosp_429@bloodlink.com,hospital123
+430,"Abirami Hospital","Coimbatore",hosp_430@bloodlink.com,hospital123
+431,"G. Kuppuswamy Naidu","Coimbatore",hosp_431@bloodlink.com,hospital123
+432,"Raja Hospital","Coimbatore",hosp_432@bloodlink.com,hospital123
+433,"Kovai Medical","Coimbatore",hosp_433@bloodlink.com,hospital123
+434,"Royal Care","Coimbatore",hosp_434@bloodlink.com,hospital123
+435,"Lotus Hospital","Erode",hosp_435@bloodlink.com,hospital123
+436,"Erode Medical Centre","Erode",hosp_436@bloodlink.com,hospital123
+437,"Sudha Hospital","Erode",hosp_437@bloodlink.com,hospital123
+438,"Surya Hospital","Erode",hosp_438@bloodlink.com,hospital123
+439,"G.V. Hospital","Erode",hosp_439@bloodlink.com,hospital123
+440,"Aishwaryam Hospital","Erode",hosp_440@bloodlink.com,hospital123
+441,"Care Vision","Erode",hosp_441@bloodlink.com,hospital123
+442,"Deepam","Erode",hosp_442@bloodlink.com,hospital123
+443,"Maruthi Hospital","Trichy",hosp_443@bloodlink.com,hospital123
+444,"Kauvery Hospital","Trichy",hosp_444@bloodlink.com,hospital123
+445,"Apollo Specialty","Trichy",hosp_445@bloodlink.com,hospital123
+446,"Frontier Lifeline","Trichy",hosp_446@bloodlink.com,hospital123
+447,"Sowmanasya","Trichy",hosp_447@bloodlink.com,hospital123
+448,"Anjalai Hospital","Trichy",hosp_448@bloodlink.com,hospital123
+449,"Devi Hospital","Trichy",hosp_449@bloodlink.com,hospital123
+450,"Cethar Hospital","Trichy",hosp_450@bloodlink.com,hospital123
+451,"Dhanalakshmi Srinivasan","Trichy",hosp_451@bloodlink.com,hospital123
+452,"SB Hospital","Tanjore",hosp_452@bloodlink.com,hospital123
+453,"Our Lady of Health","Tanjore",hosp_453@bloodlink.com,hospital123
+454,"V.P. Hospital","Tanjore",hosp_454@bloodlink.com,hospital123
+455,"Sri Kumaran","Tanjore",hosp_455@bloodlink.com,hospital123
+456,"Vinayaka","Tanjore",hosp_456@bloodlink.com,hospital123
+457,"Marudupandiyar","Tanjore",hosp_457@bloodlink.com,hospital123
+458,"Rajah Mirasdar","Tanjore",hosp_458@bloodlink.com,hospital123
+459,"Annai Medical","Kumbakonam",hosp_459@bloodlink.com,hospital123
+460,"Arun Hospital","Kumbakonam",hosp_460@bloodlink.com,hospital123
+461,"Meena Hospital","Kumbakonam",hosp_461@bloodlink.com,hospital123
+462,"Vignesh Hospital","Kumbakonam",hosp_462@bloodlink.com,hospital123
+463,"City Hospital","Kumbakonam",hosp_463@bloodlink.com,hospital123
+464,"Prasanna Hospital","Kumbakonam",hosp_464@bloodlink.com,hospital123
+465,"V.G. Hospital","Dindigul",hosp_465@bloodlink.com,hospital123
+466,"Christian Medical","Dindigul",hosp_466@bloodlink.com,hospital123
+467,"S.M. Hospital","Dindigul",hosp_467@bloodlink.com,hospital123
+468,"Joseph Hospital","Dindigul",hosp_468@bloodlink.com,hospital123
+469,"Surya Medical","Dindigul",hosp_469@bloodlink.com,hospital123
+470,"Ganesan Hospital","Dindigul",hosp_470@bloodlink.com,hospital123
+471,"Galaxy Hospital","Tuticorin",hosp_471@bloodlink.com,hospital123
+472,"Pearls Hospital","Tuticorin",hosp_472@bloodlink.com,hospital123
+473,"Mediversal Hospital","Patna",hosp_473@bloodlink.com,hospital123
+474,"Satyasai Hospital","Patna",hosp_474@bloodlink.com,hospital123
+475,"Aastha Hospital","Patna",hosp_475@bloodlink.com,hospital123
+476,"Magadh Medical","Gaya",hosp_476@bloodlink.com,hospital123
+477,"Prashant Hospital","Muzaffarpur",hosp_477@bloodlink.com,hospital123
+478,"Life Line Hospital","Bhagalpur",hosp_478@bloodlink.com,hospital123
+479,"Seva Sadan","Purnia",hosp_479@bloodlink.com,hospital123
+480,"Sadar Hospital","Begusarai",hosp_480@bloodlink.com,hospital123
+481,"Jeevan Hospital","Darbhanga",hosp_481@bloodlink.com,hospital123
+482,"Apex Hospital","Arrah",hosp_482@bloodlink.com,hospital123
+483,"Central Hospital","Munger",hosp_483@bloodlink.com,hospital123
+484,"Bihar Sharif Hospital","Nalanda",hosp_484@bloodlink.com,hospital123
+485,"Sadar Hospital","Chapra",hosp_485@bloodlink.com,hospital123
+486,"Hajipur Civil Hospital","Vaishali",hosp_486@bloodlink.com,hospital123
+487,"Katihar Medical College","Katihar",hosp_487@bloodlink.com,hospital123
+488,"Purnia Medical College","Purnia",hosp_488@bloodlink.com,hospital123
+489,"Vardhaman Institute","Pawapuri",hosp_489@bloodlink.com,hospital123
+490,"Madhepura Medical College","Madhepura",hosp_490@bloodlink.com,hospital123
+491,"Bettiah Medical College","Bettiah",hosp_491@bloodlink.com,hospital123
+492,"ESI Hospital","Patna",hosp_492@bloodlink.com,hospital123
+493,"Tirumala Hospital","Vizianagaram",hosp_493@bloodlink.com,hospital123
+494,"Sai Krishna Hospital","Srikakulam",hosp_494@bloodlink.com,hospital123
+495,"Rainbow Hospital","Guntur",hosp_495@bloodlink.com,hospital123
+496,"Amruta Hospital","Vijayawada",hosp_496@bloodlink.com,hospital123
+497,"Time Hospital","Vijayawada",hosp_497@bloodlink.com,hospital123
+498,"Sentini Hospital","Vijayawada",hosp_498@bloodlink.com,hospital123
+499,"Liberty Hospital","Vijayawada",hosp_499@bloodlink.com,hospital123
+500,"Help Hospital","Vijayawada",hosp_500@bloodlink.com,hospital123
+501,"Tulasi Hospital","Guntur",hosp_501@bloodlink.com,hospital123
+502,"Samsani Hospital","Nellore",hosp_502@bloodlink.com,hospital123
+503,"Vijaya Care","Anantapur",hosp_503@bloodlink.com,hospital123
+504,"Saveera Hospital","Anantapur",hosp_504@bloodlink.com,hospital123
+505,"Sardar Hospital","Kadapa",hosp_505@bloodlink.com,hospital123
+506,"Kurnool Nursing Home","Kurnool",hosp_506@bloodlink.com,hospital123
+507,"Apollo Clinics","Vizag",hosp_507@bloodlink.com,hospital123
+508,"Care Hospital","Vizag",hosp_508@bloodlink.com,hospital123
+509,"Queens Mary","Vizag",hosp_509@bloodlink.com,hospital123
+510,"RIMS Kadapa","Kadapa",hosp_510@bloodlink.com,hospital123
+511,"NRI Academy","Guntur",hosp_511@bloodlink.com,hospital123
+512,"Kamineni Hospital","Vijayawada",hosp_512@bloodlink.com,hospital123
+513,"SRM Medical Center","Neerukonda",hosp_513@bloodlink.com,hospital123
+514,"Bihar District Hub 1","Patna",hosp_514@bloodlink.com,hospital123
+515,"Bihar District Hub 2","Gaya",hosp_515@bloodlink.com,hospital123
+516,"Bihar District Hub 3","Bhagalpur",hosp_516@bloodlink.com,hospital123
+517,"Bihar District Hub 4","Muzaffarpur",hosp_517@bloodlink.com,hospital123
+518,"Bihar District Hub 5","Purnia",hosp_518@bloodlink.com,hospital123
+519,"Bihar District Hub 6","Patna",hosp_519@bloodlink.com,hospital123
+520,"Bihar District Hub 7","Gaya",hosp_520@bloodlink.com,hospital123
+521,"Bihar District Hub 8","Bhagalpur",hosp_521@bloodlink.com,hospital123
+522,"Bihar District Hub 9","Muzaffarpur",hosp_522@bloodlink.com,hospital123
+523,"Bihar District Hub 10","Purnia",hosp_523@bloodlink.com,hospital123
+524,"Bihar District Hub 11","Patna",hosp_524@bloodlink.com,hospital123
+525,"Bihar District Hub 12","Gaya",hosp_525@bloodlink.com,hospital123
+526,"Bihar District Hub 13","Bhagalpur",hosp_526@bloodlink.com,hospital123
+527,"Bihar District Hub 14","Muzaffarpur",hosp_527@bloodlink.com,hospital123
+528,"Bihar District Hub 15","Purnia",hosp_528@bloodlink.com,hospital123
+529,"Bihar District Hub 16","Patna",hosp_529@bloodlink.com,hospital123
+530,"Bihar District Hub 17","Gaya",hosp_530@bloodlink.com,hospital123
+531,"Bihar District Hub 18","Bhagalpur",hosp_531@bloodlink.com,hospital123
+532,"Bihar District Hub 19","Muzaffarpur",hosp_532@bloodlink.com,hospital123
+533,"Bihar District Hub 20","Purnia",hosp_533@bloodlink.com,hospital123
+534,"Bihar District Hub 21","Patna",hosp_534@bloodlink.com,hospital123
+535,"Bihar District Hub 22","Gaya",hosp_535@bloodlink.com,hospital123
+536,"Bihar District Hub 23","Bhagalpur",hosp_536@bloodlink.com,hospital123
+537,"Bihar District Hub 24","Muzaffarpur",hosp_537@bloodlink.com,hospital123
+538,"Bihar District Hub 25","Purnia",hosp_538@bloodlink.com,hospital123
+539,"Bihar District Hub 26","Patna",hosp_539@bloodlink.com,hospital123
+540,"Bihar District Hub 27","Gaya",hosp_540@bloodlink.com,hospital123
+541,"Bihar District Hub 28","Bhagalpur",hosp_541@bloodlink.com,hospital123
+542,"Bihar District Hub 29","Muzaffarpur",hosp_542@bloodlink.com,hospital123
+543,"Bihar District Hub 30","Purnia",hosp_543@bloodlink.com,hospital123
+544,"Bihar District Hub 31","Patna",hosp_544@bloodlink.com,hospital123
+545,"Bihar District Hub 32","Gaya",hosp_545@bloodlink.com,hospital123
+546,"Bihar District Hub 33","Bhagalpur",hosp_546@bloodlink.com,hospital123
+547,"Bihar District Hub 34","Muzaffarpur",hosp_547@bloodlink.com,hospital123
+548,"Bihar District Hub 35","Purnia",hosp_548@bloodlink.com,hospital123
+549,"Bihar District Hub 36","Patna",hosp_549@bloodlink.com,hospital123
+550,"Bihar District Hub 37","Gaya",hosp_550@bloodlink.com,hospital123
+551,"Bihar District Hub 38","Bhagalpur",hosp_551@bloodlink.com,hospital123
+552,"Bihar District Hub 39","Muzaffarpur",hosp_552@bloodlink.com,hospital123
+553,"Bihar District Hub 40","Purnia",hosp_553@bloodlink.com,hospital123
+554,"Bihar District Hub 41","Patna",hosp_554@bloodlink.com,hospital123
+555,"Bihar District Hub 42","Gaya",hosp_555@bloodlink.com,hospital123
+556,"Bihar District Hub 43","Bhagalpur",hosp_556@bloodlink.com,hospital123
+557,"Bihar District Hub 44","Muzaffarpur",hosp_557@bloodlink.com,hospital123
+558,"Bihar District Hub 45","Purnia",hosp_558@bloodlink.com,hospital123
+559,"Bihar District Hub 46","Patna",hosp_559@bloodlink.com,hospital123
+560,"Bihar District Hub 47","Gaya",hosp_560@bloodlink.com,hospital123
+561,"Bihar District Hub 48","Bhagalpur",hosp_561@bloodlink.com,hospital123
+562,"Bihar District Hub 49","Muzaffarpur",hosp_562@bloodlink.com,hospital123
+563,"Bihar District Hub 50","Purnia",hosp_563@bloodlink.com,hospital123
+564,"Bihar District Hub 51","Patna",hosp_564@bloodlink.com,hospital123
+565,"Bihar District Hub 52","Gaya",hosp_565@bloodlink.com,hospital123
+566,"Bihar District Hub 53","Bhagalpur",hosp_566@bloodlink.com,hospital123
+567,"Bihar District Hub 54","Muzaffarpur",hosp_567@bloodlink.com,hospital123
+568,"Bihar District Hub 55","Purnia",hosp_568@bloodlink.com,hospital123
+569,"Bihar District Hub 56","Patna",hosp_569@bloodlink.com,hospital123
+570,"Bihar District Hub 57","Gaya",hosp_570@bloodlink.com,hospital123
+571,"Bihar District Hub 58","Bhagalpur",hosp_571@bloodlink.com,hospital123
+572,"Bihar District Hub 59","Muzaffarpur",hosp_572@bloodlink.com,hospital123
+573,"Bihar District Hub 60","Purnia",hosp_573@bloodlink.com,hospital123
+574,"Bihar District Hub 61","Patna",hosp_574@bloodlink.com,hospital123
+575,"Bihar District Hub 62","Gaya",hosp_575@bloodlink.com,hospital123
+576,"Bihar District Hub 63","Bhagalpur",hosp_576@bloodlink.com,hospital123
+577,"Bihar District Hub 64","Muzaffarpur",hosp_577@bloodlink.com,hospital123
+578,"Bihar District Hub 65","Purnia",hosp_578@bloodlink.com,hospital123
+579,"Bihar District Hub 66","Patna",hosp_579@bloodlink.com,hospital123
+580,"Bihar District Hub 67","Gaya",hosp_580@bloodlink.com,hospital123
+581,"Bihar District Hub 68","Bhagalpur",hosp_581@bloodlink.com,hospital123
+582,"Bihar District Hub 69","Muzaffarpur",hosp_582@bloodlink.com,hospital123
+583,"Bihar District Hub 70","Purnia",hosp_583@bloodlink.com,hospital123
+584,"Bihar District Hub 71","Patna",hosp_584@bloodlink.com,hospital123
+585,"Bihar District Hub 72","Gaya",hosp_585@bloodlink.com,hospital123
+586,"Bihar District Hub 73","Bhagalpur",hosp_586@bloodlink.com,hospital123
+587,"Bihar District Hub 74","Muzaffarpur",hosp_587@bloodlink.com,hospital123
+588,"Bihar District Hub 75","Purnia",hosp_588@bloodlink.com,hospital123
+589,"Bihar District Hub 76","Patna",hosp_589@bloodlink.com,hospital123
+590,"Bihar District Hub 77","Gaya",hosp_590@bloodlink.com,hospital123
+591,"Bihar District Hub 78","Bhagalpur",hosp_591@bloodlink.com,hospital123
+592,"Bihar District Hub 79","Muzaffarpur",hosp_592@bloodlink.com,hospital123
+593,"Bihar District Hub 80","Purnia",hosp_593@bloodlink.com,hospital123
+594,"Bihar District Hub 81","Patna",hosp_594@bloodlink.com,hospital123
+595,"Bihar District Hub 82","Gaya",hosp_595@bloodlink.com,hospital123
+596,"Bihar District Hub 83","Bhagalpur",hosp_596@bloodlink.com,hospital123
+597,"Bihar District Hub 84","Muzaffarpur",hosp_597@bloodlink.com,hospital123
+598,"Bihar District Hub 85","Purnia",hosp_598@bloodlink.com,hospital123
+599,"Bihar District Hub 86","Patna",hosp_599@bloodlink.com,hospital123
+600,"Bihar District Hub 87","Gaya",hosp_600@bloodlink.com,hospital123
+601,"Bihar District Hub 88","Bhagalpur",hosp_601@bloodlink.com,hospital123
+602,"Bihar District Hub 89","Muzaffarpur",hosp_602@bloodlink.com,hospital123
+603,"Bihar District Hub 90","Purnia",hosp_603@bloodlink.com,hospital123
+604,"Bihar District Hub 91","Patna",hosp_604@bloodlink.com,hospital123
+605,"Bihar District Hub 92","Gaya",hosp_605@bloodlink.com,hospital123
+606,"Bihar District Hub 93","Bhagalpur",hosp_606@bloodlink.com,hospital123
+607,"Bihar District Hub 94","Muzaffarpur",hosp_607@bloodlink.com,hospital123
+608,"Bihar District Hub 95","Purnia",hosp_608@bloodlink.com,hospital123
+609,"Bihar District Hub 96","Patna",hosp_609@bloodlink.com,hospital123
+610,"Bihar District Hub 97","Gaya",hosp_610@bloodlink.com,hospital123
+611,"Bihar District Hub 98","Bhagalpur",hosp_611@bloodlink.com,hospital123
+612,"Bihar District Hub 99","Muzaffarpur",hosp_612@bloodlink.com,hospital123
+613,"Bihar District Hub 100","Purnia",hosp_613@bloodlink.com,hospital123
+614,"AP Health Center 1","Visakhapatnam",hosp_614@bloodlink.com,hospital123
+615,"AP Health Center 2","Vijayawada",hosp_615@bloodlink.com,hospital123
+616,"AP Health Center 3","Guntur",hosp_616@bloodlink.com,hospital123
+617,"AP Health Center 4","Nellore",hosp_617@bloodlink.com,hospital123
+618,"AP Health Center 5","Kurnool",hosp_618@bloodlink.com,hospital123
+619,"AP Health Center 6","Visakhapatnam",hosp_619@bloodlink.com,hospital123
+620,"AP Health Center 7","Vijayawada",hosp_620@bloodlink.com,hospital123
+621,"AP Health Center 8","Guntur",hosp_621@bloodlink.com,hospital123
+622,"AP Health Center 9","Nellore",hosp_622@bloodlink.com,hospital123
+623,"AP Health Center 10","Kurnool",hosp_623@bloodlink.com,hospital123
+624,"AP Health Center 11","Visakhapatnam",hosp_624@bloodlink.com,hospital123
+625,"AP Health Center 12","Vijayawada",hosp_625@bloodlink.com,hospital123
+626,"AP Health Center 13","Guntur",hosp_626@bloodlink.com,hospital123
+627,"AP Health Center 14","Nellore",hosp_627@bloodlink.com,hospital123
+628,"AP Health Center 15","Kurnool",hosp_628@bloodlink.com,hospital123
+629,"AP Health Center 16","Visakhapatnam",hosp_629@bloodlink.com,hospital123
+630,"AP Health Center 17","Vijayawada",hosp_630@bloodlink.com,hospital123
+631,"AP Health Center 18","Guntur",hosp_631@bloodlink.com,hospital123
+632,"AP Health Center 19","Nellore",hosp_632@bloodlink.com,hospital123
+633,"AP Health Center 20","Kurnool",hosp_633@bloodlink.com,hospital123
+634,"AP Health Center 21","Visakhapatnam",hosp_634@bloodlink.com,hospital123
+635,"AP Health Center 22","Vijayawada",hosp_635@bloodlink.com,hospital123
+636,"AP Health Center 23","Guntur",hosp_636@bloodlink.com,hospital123
+637,"AP Health Center 24","Nellore",hosp_637@bloodlink.com,hospital123
+638,"AP Health Center 25","Kurnool",hosp_638@bloodlink.com,hospital123
+639,"AP Health Center 26","Visakhapatnam",hosp_639@bloodlink.com,hospital123
+640,"AP Health Center 27","Vijayawada",hosp_640@bloodlink.com,hospital123
+641,"AP Health Center 28","Guntur",hosp_641@bloodlink.com,hospital123
+642,"AP Health Center 29","Nellore",hosp_642@bloodlink.com,hospital123
+643,"AP Health Center 30","Kurnool",hosp_643@bloodlink.com,hospital123
+644,"AP Health Center 31","Visakhapatnam",hosp_644@bloodlink.com,hospital123
+645,"AP Health Center 32","Vijayawada",hosp_645@bloodlink.com,hospital123
+646,"AP Health Center 33","Guntur",hosp_646@bloodlink.com,hospital123
+647,"AP Health Center 34","Nellore",hosp_647@bloodlink.com,hospital123
+648,"AP Health Center 35","Kurnool",hosp_648@bloodlink.com,hospital123
+649,"AP Health Center 36","Visakhapatnam",hosp_649@bloodlink.com,hospital123
+650,"AP Health Center 37","Vijayawada",hosp_650@bloodlink.com,hospital123
+651,"AP Health Center 38","Guntur",hosp_651@bloodlink.com,hospital123
+652,"AP Health Center 39","Nellore",hosp_652@bloodlink.com,hospital123
+653,"AP Health Center 40","Kurnool",hosp_653@bloodlink.com,hospital123
+654,"AP Health Center 41","Visakhapatnam",hosp_654@bloodlink.com,hospital123
+655,"AP Health Center 42","Vijayawada",hosp_655@bloodlink.com,hospital123
+656,"AP Health Center 43","Guntur",hosp_656@bloodlink.com,hospital123
+657,"AP Health Center 44","Nellore",hosp_657@bloodlink.com,hospital123
+658,"AP Health Center 45","Kurnool",hosp_658@bloodlink.com,hospital123
+659,"AP Health Center 46","Visakhapatnam",hosp_659@bloodlink.com,hospital123
+660,"AP Health Center 47","Vijayawada",hosp_660@bloodlink.com,hospital123
+661,"AP Health Center 48","Guntur",hosp_661@bloodlink.com,hospital123
+662,"AP Health Center 49","Nellore",hosp_662@bloodlink.com,hospital123
+663,"AP Health Center 50","Kurnool",hosp_663@bloodlink.com,hospital123
+664,"AP Health Center 51","Visakhapatnam",hosp_664@bloodlink.com,hospital123
+665,"AP Health Center 52","Vijayawada",hosp_665@bloodlink.com,hospital123
+666,"AP Health Center 53","Guntur",hosp_666@bloodlink.com,hospital123
+667,"AP Health Center 54","Nellore",hosp_667@bloodlink.com,hospital123
+668,"AP Health Center 55","Kurnool",hosp_668@bloodlink.com,hospital123
+669,"AP Health Center 56","Visakhapatnam",hosp_669@bloodlink.com,hospital123
+670,"AP Health Center 57","Vijayawada",hosp_670@bloodlink.com,hospital123
+671,"AP Health Center 58","Guntur",hosp_671@bloodlink.com,hospital123
+672,"AP Health Center 59","Nellore",hosp_672@bloodlink.com,hospital123
+673,"AP Health Center 60","Kurnool",hosp_673@bloodlink.com,hospital123
+674,"AP Health Center 61","Visakhapatnam",hosp_674@bloodlink.com,hospital123
+675,"AP Health Center 62","Vijayawada",hosp_675@bloodlink.com,hospital123
+676,"AP Health Center 63","Guntur",hosp_676@bloodlink.com,hospital123
+677,"AP Health Center 64","Nellore",hosp_677@bloodlink.com,hospital123
+678,"AP Health Center 65","Kurnool",hosp_678@bloodlink.com,hospital123
+679,"AP Health Center 66","Visakhapatnam",hosp_679@bloodlink.com,hospital123
+680,"AP Health Center 67","Vijayawada",hosp_680@bloodlink.com,hospital123
+681,"AP Health Center 68","Guntur",hosp_681@bloodlink.com,hospital123
+682,"AP Health Center 69","Nellore",hosp_682@bloodlink.com,hospital123
+683,"AP Health Center 70","Kurnool",hosp_683@bloodlink.com,hospital123
+684,"AP Health Center 71","Visakhapatnam",hosp_684@bloodlink.com,hospital123
+685,"AP Health Center 72","Vijayawada",hosp_685@bloodlink.com,hospital123
+686,"AP Health Center 73","Guntur",hosp_686@bloodlink.com,hospital123
+687,"AP Health Center 74","Nellore",hosp_687@bloodlink.com,hospital123
+688,"AP Health Center 75","Kurnool",hosp_688@bloodlink.com,hospital123
+689,"AP Health Center 76","Visakhapatnam",hosp_689@bloodlink.com,hospital123
+690,"AP Health Center 77","Vijayawada",hosp_690@bloodlink.com,hospital123
+691,"AP Health Center 78","Guntur",hosp_691@bloodlink.com,hospital123
+692,"AP Health Center 79","Nellore",hosp_692@bloodlink.com,hospital123
+693,"AP Health Center 80","Kurnool",hosp_693@bloodlink.com,hospital123
+694,"AP Health Center 81","Visakhapatnam",hosp_694@bloodlink.com,hospital123
+695,"AP Health Center 82","Vijayawada",hosp_695@bloodlink.com,hospital123
+696,"AP Health Center 83","Guntur",hosp_696@bloodlink.com,hospital123
+697,"AP Health Center 84","Nellore",hosp_697@bloodlink.com,hospital123
+698,"AP Health Center 85","Kurnool",hosp_698@bloodlink.com,hospital123
+699,"AP Health Center 86","Visakhapatnam",hosp_699@bloodlink.com,hospital123
+700,"AP Health Center 87","Vijayawada",hosp_700@bloodlink.com,hospital123
+701,"AP Health Center 88","Guntur",hosp_701@bloodlink.com,hospital123
+702,"AP Health Center 89","Nellore",hosp_702@bloodlink.com,hospital123
+703,"AP Health Center 90","Kurnool",hosp_703@bloodlink.com,hospital123
+704,"AP Health Center 91","Visakhapatnam",hosp_704@bloodlink.com,hospital123
+705,"AP Health Center 92","Vijayawada",hosp_705@bloodlink.com,hospital123
+706,"AP Health Center 93","Guntur",hosp_706@bloodlink.com,hospital123
+707,"AP Health Center 94","Nellore",hosp_707@bloodlink.com,hospital123
+708,"AP Health Center 95","Kurnool",hosp_708@bloodlink.com,hospital123
+709,"AP Health Center 96","Visakhapatnam",hosp_709@bloodlink.com,hospital123
+710,"AP Health Center 97","Vijayawada",hosp_710@bloodlink.com,hospital123
+711,"AP Health Center 98","Guntur",hosp_711@bloodlink.com,hospital123
+712,"AP Health Center 99","Nellore",hosp_712@bloodlink.com,hospital123
+713,"AP Health Center 100","Kurnool",hosp_713@bloodlink.com,hospital123

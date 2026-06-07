@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About BloodLink — Our Mission</title>
+  <meta name="description" content="BloodLink is on a mission to eliminate blood shortages through technology. Learn how we connect donors, patients, and hospitals in real-time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    body { background: var(--warm-white); }
+    .about-hero {
+      background: linear-gradient(135deg, var(--navy), #0F1729);
+      color: white;
+      padding: calc(var(--nav-height) + 80px) 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(192,32,32,0.2), transparent);
+      top: -300px; left: -200px;
+      border-radius: 50%;
+    }
+    .about-hero h1 { color: white; margin-bottom: 16px; font-size: clamp(2.2rem, 4vw, 3.2rem); position: relative; }
+    .about-hero p { color: rgba(255,255,255,0.75); font-size: 1.1rem; max-width: 600px; margin: 0 auto; position: relative; }
+
+    .mission-section { padding: 100px 0; }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .mission-text h2 { margin-bottom: 20px; }
+    .mission-text p { color: var(--text-secondary); line-height: 1.75; margin-bottom: 16px; }
+    .mission-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mv-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+    .mv-card:hover { transform: translateY(-6px); box-shadow: var(--card-hover); }
+    .mv-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .mv-num { font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: var(--red-primary); }
+    .mv-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .team-section { padding: 80px 0; background: var(--white); }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .team-card {
+      text-align: center;
+      background: var(--warm-white);
+      border-radius: var(--radius-xl);
+      padding: 32px 20px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .team-card:hover { transform: translateY(-6px); border-color: rgba(192,32,32,0.2); }
+    .tc-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .tc-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .tc-role { font-size: 0.82rem; color: var(--text-muted); }
+
+    .values-section { padding: 80px 0; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .value-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .value-card:hover { border-color: rgba(192,32,32,0.2); transform: translateY(-4px); }
+    .vc-icon { font-size: 2rem; margin-bottom: 14px; }
+    .value-card h3 { color: var(--navy); margin-bottom: 10px; font-size: 1.1rem; }
+    .value-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.65; }
+
+    .tech-section { padding: 80px 0; background: linear-gradient(135deg, var(--navy), #0F1729); }
+    .tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .tech-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      text-align: center;
+      color: white;
+      transition: var(--transition-fast);
+    }
+    .tech-chip:hover { background: rgba(192,32,32,0.15); border-color: rgba(192,32,32,0.3); }
+    .tc-layer { font-size: 0.7rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .tc-tech { font-weight: 700; color: white; font-size: 0.9rem; margin-bottom: 4px; }
+    .tc-purpose { font-size: 0.75rem; color: rgba(255,255,255,0.55); }
+
+    .cta-section { padding: 80px 0; text-align: center; background: var(--warm-white); }
+    .cta-section h2 { color: var(--navy); margin-bottom: 14px; }
+    .cta-section p { color: var(--text-secondary); margin-bottom: 32px; }
+    .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .mission-grid, .values-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .tech-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .team-grid, .tech-grid { grid-template-columns: 1fr; }
+      .mission-visual { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><span class="logo-drop">🩸</span><span class="logo-text">Blood<span class="logo-accent">Link</span></span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+
+
+        <li><a href="about.html" class="nav-link active">About</a></li>
+      </ul>
+      <div class="nav-actions"><a href="login.html" class="btn-outline-sm">Sign In</a><a href="register.html" class="btn-primary-sm">Register</a></div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="about-hero">
+    <div class="container">
+      <div class="section-tag light" style="margin-bottom:20px">Our Story</div>
+      <h1>We Exist to End<br/>Blood Shortages.</h1>
+      <p>BloodLink was born from a simple belief: no patient should die because the right donor couldn't be found in time. Technology changed healthcare — we're making it change blood donation.</p>
+    </div>
+  </section>
+
+  <section class="mission-section">
+    <div class="container">
+      <div class="mission-grid">
+        <div class="mission-text">
+          <span class="section-tag">Our Mission</span>
+          <h2>Connecting Every Drop to Where It's Needed Most</h2>
+          <p>Founded in 2024, BloodLink set out to solve a critical problem: blood banks operating in silos, donors unable to find where their blood is needed, and patients losing precious time during emergencies.</p>
+          <p>We built a unified digital infrastructure that connects the entire blood donation ecosystem — donors, patients, hospitals, and administrators — through a single, real-time platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What Drives Us</span>
+        <h2 class="section-title">Our Core Values</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card"><div class="vc-icon">❤️</div><h3>Life First</h3><p>Every decision we make is evaluated by one question: does this save more lives? Blood donation isn't a feature — it's the mission.</p></div>
+        <div class="value-card"><div class="vc-icon">⚡</div><h3>Real-Time Everything</h3><p>Delays cost lives. Our system operates with real-time inventory sync, instant notifications, and sub-second matching algorithms.</p></div>
+        <div class="value-card"><div class="vc-icon">🔐</div><h3>Privacy & Trust</h3><p>Medical data is sacred. We adhere to HIPAA-aligned data handling with AES-256 encryption and strict role-based access controls.</p></div>
+        <div class="value-card"><div class="vc-icon">🌐</div><h3>Interoperability</h3><p>No hospital should be an island. BloodLink creates a connected network where blood availability flows freely between institutions.</p></div>
+        <div class="value-card"><div class="vc-icon">🎮</div><h3>Donor Engagement</h3><p>Regular donation is habit-forming. Our gamified rewards system transforms one-time donors into lifelong blood heroes.</p></div>
+        <div class="value-card"><div class="vc-icon">📊</div><h3>Data-Driven Impact</h3><p>We measure everything — donation trends, shortage patterns, response times — to continuously improve and predict where blood will be needed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tech-section">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag light">Technology Stack</span>
+        <h2 class="section-title light">Built for Scale, Speed & Security</h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-chip"><div class="tc-layer">Frontend</div><div class="tc-tech">Vanilla JS + CSS3</div><div class="tc-purpose">Modern, high-performance UI</div></div>
+        <div class="tech-chip"><div class="tc-layer">Backend</div><div class="tc-tech">Node.js + Express</div><div class="tc-purpose">Scalable REST API architecture</div></div>
+        <div class="tech-chip"><div class="tc-layer">Database</div><div class="tc-tech">SQLite3 (better-sqlite3)</div><div class="tc-purpose">Persistent, efficient local storage</div></div>
+        <div class="tech-chip"><div class="tc-layer">Auth</div><div class="tc-tech">JWT + bcrypt + Passport</div><div class="tc-purpose">Secure, role-based access control</div></div>
+        <div class="tech-chip"><div class="tc-layer">Maps</div><div class="tc-tech">Google Maps API</div><div class="tc-purpose">Real-time hospital & donor locator</div></div>
+        <div class="tech-chip"><div class="tc-layer">Notifications</div><div class="tc-tech">Nodemailer</div><div class="tc-purpose">Automated transactional emails</div></div>
+        <div class="tech-chip"><div class="tc-layer">Security</div><div class="tc-tech">Helmet + XSS-Clean</div><div class="tc-purpose">Hardened against common web attacks</div></div>
+        <div class="tech-chip"><div class="tc-layer">Cloud</div><div class="tc-tech">Railway / Render</div><div class="tc-purpose">Reliable production deployment</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Purpose Section -->
+  <section class="cta-section" style="background:var(--white)">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Vision</span>
+        <h2 class="section-title">Zero Blood Shortages</h2>
+        <p class="section-subtitle">We are building the digital backbone for the world's blood supply network.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Join Us in Saving Lives</h2>
+      <p>Whether you're a donor, a hospital, or someone who needs blood — BloodLink is built for you.</p>
+      <div class="cta-row">
+        <a href="register.html" class="btn-primary">Register as Donor →</a>
+        <a href="register.html" class="btn-outline-sm" style="padding:14px 32px;font-size:1rem;border-radius:var(--radius-full);display:inline-block">Request Blood</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="text-align:center;padding:40px 0 20px">
+        <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;color:white;margin-bottom:12px">🩸 Blood<span style="color:var(--red-light)">Link</span></div>
+        <p style="color:rgba(255,255,255,0.5);font-size:0.88rem">Connecting donors, patients, and hospitals in real-time. Every drop saves a life.</p>
+        <div style="margin-top:24px;font-size:0.8rem;color:rgba(255,255,255,0.3)">© 2026 BloodLink. All rights reserved. Built with ❤️ to save lives. v1.0</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/global.js"></script>
+</body>
+</html>

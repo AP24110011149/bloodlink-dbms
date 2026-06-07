@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Command — BloodLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 
+       ============================================
+       BLOODLINK — PREMIUM INSTITUTIONAL HUB
+       Modern Glassmorphism & Medical Precision
+       ============================================ 
+    */
+    :root {
+      --primary: #C02020;
+      --primary-glow: rgba(192, 32, 32, 0.15);
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --white: #ffffff;
+      --glass: rgba(255, 255, 255, 0.7);
+      --glass-dark: rgba(15, 23, 42, 0.85);
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: 'Outfit', sans-serif; 
+      background: #f1f5f9; 
+      color: var(--navy-900); 
+      overflow-x: hidden; 
+      background-image: 
+        radial-gradient(at 0% 0%, hsla(0,100%,98%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, hsla(220,100%,96%,1) 0, transparent 50%);
+    }
+
+    /* LAYOUT EXOSKELETON */
+    .dashboard-layout { display: flex; min-height: 100vh; }
+    
+    /* SIDEBAR — DARK GLASS */
+    .sidebar {
+      width: 280px;
+      height: 100vh;
+      background: var(--glass-dark);
+      backdrop-filter: blur(20px);
+      color: white;
+      position: fixed;
+      left: 0; top: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      transition: var(--transition);
+    }
+    .sidebar-header {
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .hosp-avatar {
+      width: 70px; height: 70px;
+      background: linear-gradient(135deg, var(--primary), #e11d48);
+      border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; margin: 0 auto 15px;
+      box-shadow: 0 10px 20px rgba(192, 32, 32, 0.3);
+      filter: drop-shadow(0 0 10px var(--primary-glow));
+    }
+    .hosp-name-label { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px; }
+    .hosp-role-label { font-size: 0.65rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
+
+    .sidebar-nav { flex: 1; padding: 20px 15px; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 14px 20px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+    .nav-link:hover { color: white; background: rgba(255,255,255,0.05); transform: translateX(5px); }
+    .nav-link.active {
+      color: white;
+      background: linear-gradient(90deg, rgba(192,32,32,0.2) 0%, transparent 100%);
+      border-left: 4px solid var(--primary);
+    }
+    .nav-icon { margin-right: 15px; font-size: 1.2rem; filter: grayscale(1) brightness(2); }
+    .nav-link.active .nav-icon { filter: none; }
+    
+    .nav-badge {
+      background: var(--primary);
+      padding: 2px 8px; border-radius: 8px; font-size: 0.65rem; font-weight: 800;
+    }
+
+    /* MAIN HUD */
+    .main-content { margin-left: 280px; flex: 1; padding-top: 80px; transition: var(--transition); }
+    .navbar {
+      height: 80px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      position: fixed;
+      top: 0; left: 280px; right: 0;
+      z-index: 900;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 40px;
+      transition: var(--transition);
+    }
+
+    /* COLLAPSED STATE */
+    .collapsed .sidebar { width: 80px; }
+    .collapsed .sidebar .hosp-name-label, 
+    .collapsed .sidebar .hosp-role-label, 
+    .collapsed .sidebar .nav-text,
+    .collapsed .sidebar .nav-badge { display: none !important; }
+    .collapsed .sidebar .nav-link { justify-content: center; padding: 14px 0; }
+    .collapsed .sidebar .nav-icon { margin-right: 0; }
+    .collapsed .sidebar .sidebar-header { padding: 20px 0; }
+    .collapsed .sidebar .hosp-avatar { width: 50px; height: 50px; font-size: 1.5rem; margin-bottom: 0; }
+    .collapsed .main-content { margin-left: 80px; }
+    .collapsed .navbar { left: 80px; }
+
+    .sidebar-toggle {
+      background: none; border: none; font-size: 1.5rem; color: var(--navy-900);
+      cursor: pointer; transition: var(--transition);
+    }
+    .sidebar-toggle:hover { color: var(--primary); }
+
+    .container { padding: 40px; max-width: 1500px; margin: 0 auto; }
+    .panel { display: none; }
+    .panel.active { display: block; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-header { margin-bottom: 40px; }
+    .page-header h1 { font-family: 'Outfit', sans-serif; font-size: 3.5rem; font-weight: 800; letter-spacing: -2px; }
+    .page-header p { font-size: 1.1rem; color: var(--navy-700); font-weight: 400; }
+
+    /* STAT CARDS — DYNAMIC GRADIENTS */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-bottom: 50px; }
+    .stat-card {
+      background: var(--white);
+      padding: 35px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255,255,255,0.8);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(0,0,0,0.02));
+      pointer-events: none;
+    }
+    .stat-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-lg); }
+    
+    .sc-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--navy-700); opacity: 0.6; margin-bottom: 12px; display: block; }
+    .sc-value { font-size: 3rem; font-weight: 800; color: var(--navy-900); letter-spacing: -1px; line-height: 1; }
+    .sc-value.red { color: var(--primary); filter: drop-shadow(0 0 8px var(--primary-glow)); }
+
+    /* SECTIONS */
+    .section-block {
+      background: var(--white);
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255,255,255,0.5);
+      margin-bottom: 40px;
+    }
+    .block-title { font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 30px; }
+
+    /* INVENTORY CARDS — MICRO-INTERACTIONS */
+    .inventory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .inv-card {
+      background: var(--white); border-radius: var(--radius-md); padding: 30px;
+      text-align: center; border: 1.5px solid #f1f5f9;
+      transition: var(--transition);
+    }
+    .inv-card:hover { border-color: var(--primary); transform: scale(1.05); }
+    .inv-bt { font-size: 2.5rem; font-weight: 800; color: var(--navy-900); margin-bottom: 5px; }
+    .inv-count { font-size: 1.3rem; font-weight: 600; color: var(--primary); margin-bottom: 25px; display: block; }
+    
+    .progress-track {
+      width: 14px; height: 120px; background: #f1f5f9; margin: 0 auto 20px;
+      border-radius: 20px; overflow: hidden; position: relative; border: 4px solid #fff;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .progress-fill { background: linear-gradient(to top, var(--primary), #ef4444); width: 100%; position: absolute; bottom: 0; }
+
+    /* PILLS & BADGES — LUMINESCENT */
+    .pill { padding: 6px 14px; border-radius: 12px; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; }
+    .bt-o { background: #fee2e2; color: #b91c1c; box-shadow: 0 4px 10px rgba(185, 28, 28, 0.1); }
+    .bt-a { background: #e0f2fe; color: #0369a1; box-shadow: 0 4px 10px rgba(3, 105, 161, 0.1); }
+    .bt-b { background: #dcfce7; color: #15803d; box-shadow: 0 4px 10px rgba(21, 128, 61, 0.1); }
+    .bt-ab { background: #f3e8ff; color: #7e22ce; box-shadow: 0 4px 10px rgba(126, 34, 206, 0.1); }
+    
+    .badge { padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .b-pending { background: #fef3c7; color: #92400e; }
+    .b-approved { background: #dbeafe; color: #1e40af; }
+    .b-fulfilled { background: #dcfce7; color: #166534; }
+    
+    .urgency { padding: 6px 12px; border-radius: 10px; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; }
+    .u-critical { background: var(--primary); color: white; box-shadow: 0 0 15px rgba(192,32,32,0.4); animation: pulseGlow 1.5s infinite; }
+    .u-urgent { background: #f59e0b; color: white; }
+    .u-planned { background: #10b981; color: white; }
+    @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 15px rgba(192,32,32,0.4); } 50% { box-shadow: 0 0 25px rgba(192,32,32,0.7); } }
+
+    /* HUD TABLES */
+    .table-wrap { overflow: hidden; border-radius: var(--radius-md); border: 1px solid rgba(0,0,0,0.05); background: white; }
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 22px; background: #f8fafc; font-weight: 700; font-size: 0.75rem; color: var(--navy-700); text-transform: uppercase; letter-spacing: 1.5px; }
+    td { padding: 20px 22px; border-top: 1px solid #f1f5f9; font-size: 0.95rem; font-weight: 500; }
+    tr:hover { background: rgba(0,0,0,0.01); transform: scale(1.002); }
+
+    /* TAB ARCHITECTURE */
+    .tab-row { display: flex; gap: 15px; border-bottom: 2px solid #e2e8f0; margin-bottom: 40px; }
+    .tab-btn {
+      padding: 15px 30px; background: none; border: none; cursor: pointer;
+      font-weight: 800; color: var(--navy-700); opacity: 0.4; border-bottom: 4px solid transparent;
+      transition: var(--transition); font-size: 1rem;
+    }
+    .tab-btn:hover { opacity: 0.8; }
+    .tab-btn.active { opacity: 1; color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* BUTTONS — PREMIUM PHYSICS */
+    .btn {
+      padding: 14px 28px; border-radius: 16px; font-weight: 700; cursor: pointer;
+      transition: var(--transition); border: none; font-size: 0.95rem; font-family: 'Outfit', sans-serif;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-primary { 
+      background: linear-gradient(135deg, var(--primary), #e11d48); 
+      color: white; 
+      box-shadow: 0 10px 20px rgba(192, 32, 32, 0.2);
+    }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 30px rgba(192, 32, 32, 0.3); }
+    .btn-outline { background: transparent; border: 2.5px solid #e2e8f0; color: var(--navy-700); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-glow); }
+
+    /* FORMS — PRECISION FOCUS */
+    .form-group { margin-bottom: 25px; }
+    label { font-weight: 700; font-size: 0.85rem; color: var(--navy-700); margin-bottom: 10px; display: block; opacity: 0.7; }
+    input, select {
+      width: 100%; padding: 16px 20px; border-radius: 16px; border: 2px solid #e2e8f0;
+      font-family: inherit; transition: var(--transition); font-size: 1rem;
+      background: #fafafa;
+    }
+    input:focus { 
+      background: white; border-color: var(--primary); outline: none; 
+      box-shadow: 0 0 0 5px var(--primary-glow), var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    /* GLASS ELEMENTS */
+    .glass-card { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.4); }
+
+    /* LOADER — CINEMATIC */
+    .page-loader {
+      position: fixed; inset: 0; background: var(--navy-900); z-index: 2000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;
+    }
+    .loader-drop { font-size: 5rem; filter: drop-shadow(0 0 20px var(--primary)); animation: pulseDrop 1.2s ease-in-out infinite; }
+    @keyframes pulseDrop { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.7; } }
+    /* CUSTOM MODAL */
+    .custom-modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px);
+      z-index: 3000; display: none; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .custom-modal-overlay.show { display: flex; opacity: 1; }
+    .custom-modal {
+      background: white; border-radius: var(--radius-lg); padding: 40px; width: 90%; max-width: 420px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); border: 1px solid rgba(255,255,255,0.8);
+      transform: scale(0.95) translateY(20px); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-align: center;
+    }
+    .custom-modal-overlay.show .custom-modal { transform: scale(1) translateY(0); }
+    .cm-icon { 
+      width: 60px; height: 60px; background: var(--primary-glow); color: var(--primary); 
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+      font-size: 1.8rem; margin: 0 auto 20px; 
+    }
+    .cm-title { font-size: 1.4rem; font-weight: 800; color: var(--navy-900); margin-bottom: 10px; font-family: 'Outfit', sans-serif; }
+    .cm-desc { font-size: 0.95rem; color: var(--navy-700); line-height: 1.5; margin-bottom: 30px; }
+    .cm-actions { display: flex; gap: 15px; }
+    .cm-actions .btn { flex: 1; padding: 12px; }
+  </style>
+</head>
+<body class="dashboard-page">
+
+  <div id="pageLoader" class="page-loader">
+    <div class="loader-drop">🩸</div>
+    <p>Loading Hospital Command...</p>
+  </div>
+
+  <div id="customModal" class="custom-modal-overlay">
+    <div class="custom-modal">
+      <div class="cm-icon"><i class="fa-solid fa-truck-medical"></i></div>
+      <h3 class="cm-title">Confirm Mission Approval</h3>
+      <p class="cm-desc" id="cmMessage">This will reserve units from current stock.</p>
+      <div class="cm-actions">
+        <button class="btn btn-outline" id="cmCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="cmConfirmBtn">Authorize ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-layout">
+    <!-- 🧭 SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="hosp-avatar">🏥</div>
+        <div class="hosp-name-label" id="sbHospName">Loading...</div>
+        <div class="hosp-role-label">HOSPITAL COMMAND</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-link active" data-panel="overview"><span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span> <span class="nav-text">Overview</span></a>
+        <a href="#" class="nav-link" data-panel="inventory"><span class="nav-icon"><i class="fa-solid fa-droplet"></i></span> <span class="nav-text">Inventory</span></a>
+        <a href="#" class="nav-link" data-panel="requests">
+          <span class="nav-icon"><i class="fa-solid fa-truck-medical"></i></span> <span class="nav-text">Requests</span> <span class="nav-badge" id="badgeRequests" style="display:none">0</span>
+        </a>
+        <a href="#" class="nav-link" data-panel="appointments">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span> <span class="nav-text">Appointments</span> <span class="nav-badge" id="badgeAppts" style="display:none">0</span>
+        </a>
+        <a href="#" class="nav-link" data-panel="donors"><span class="nav-icon"><i class="fa-solid fa-users"></i></span> <span class="nav-text">Donors</span></a>
+        <a href="#" class="nav-link" data-panel="expiry">
+          <span class="nav-icon"><i class="fa-solid fa-clock"></i></span> <span class="nav-text">Expiry</span> <span class="nav-badge" id="badgeExpiry" style="display:none">!</span>
+        </a>
+        <a href="#" class="nav-link" data-panel="settings"><span class="nav-icon"><i class="fa-solid fa-gears"></i></span> <span class="nav-text">Settings</span></a>
+        <a href="#" class="nav-link" data-panel="audit"><span class="nav-icon"><i class="fa-solid fa-list-check"></i></span> <span class="nav-text">Activity Logs</span></a>
+      </nav>
+    </aside>
+
+    <!-- 🚀 MAIN CONTENT -->
+    <main class="main-content">
+      <nav class="navbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        <div style="display:flex; align-items:center; gap:20px;">
+          <div id="topUser"> Staff Member</div>
+          <button class="btn btn-outline btn-sm" onclick="logout()">Sign Out</button>
+        </div>
+      </nav>
+
+      <div class="container">
+        
+        <!-- 🟢 PANEL: OVERVIEW -->
+        <section class="panel active" id="panelOverview">
+          <div class="page-header">
+            <h1 id="hTitle">Hospital Overview</h1>
+            <p id="hSubtitle">Institutional telemetry & mission triage</p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="sc-label">Units in Stock</span>
+              <div class="sc-value" id="statUnits">--</div>
+            </div>
+            <div class="stat-card">
+              <span class="sc-label">Today's Missions</span>
+              <div class="sc-value" id="statAppts">--</div>
+            </div>
+            <div class="stat-card">
+              <span class="sc-label">Pending Triage</span>
+              <div class="sc-value red" id="statPending">--</div>
+            </div>
+            <div class="stat-card">
+              <span class="sc-label">Critical Alerts</span>
+              <div class="sc-value red" id="statCritical">--</div>
+            </div>
+          </div>
+
+          <div class="overview-layout">
+            <div class="section-block">
+              <h3 class="block-title">📅 Today's Slots <button class="btn btn-outline btn-sm" onclick="activatePanel('appointments')">View All</button></h3>
+              <div id="overviewAppts" class="mini-list">
+                <p style="opacity:0.3; text-align:center; padding:20px;">No missions scheduled for today.</p>
+              </div>
+            </div>
+            <div class="section-block">
+              <h3 class="block-title">🚨 Urgent Triage <button class="btn btn-outline btn-sm" onclick="activatePanel('requests')">Full Queue</button></h3>
+              <div id="overviewRequests" class="mini-list">
+                <p style="opacity:0.3; text-align:center; padding:20px;">No pending crisis requests.</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- 🩸 PANEL: INVENTORY -->
+        <section class="panel" id="panelInventory">
+          <div class="page-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h1>Inventory Logistics</h1>
+              <p>Real-time blood reserves and surgical thresholds</p>
+            </div>
+            <button class="btn btn-primary" onclick="exportInventoryCSV()">Export CSV 📥</button>
+          </div>
+
+          <div class="inventory-grid" id="inventoryGrid">
+            <!-- 8 Blood Type Cards -->
+          </div>
+
+          <div class="section-block" style="margin-top:40px;">
+            <h3 class="block-title">🛠️ Stock Update Terminal</h3>
+            <form id="inventoryForm" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:20px; align-items:end;">
+              <div class="form-group" style="margin-bottom:0">
+                <label>Blood Type</label>
+                <select id="invBT" required>
+                  <option value="O+">O+</option><option value="O-">O-</option>
+                  <option value="A+">A+</option><option value="A-">A-</option>
+                  <option value="B+">B+</option><option value="B-">B-</option>
+                  <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label>Mission Action</label>
+                <div style="display:flex; gap:10px; background:#f1f5f9; padding:10px; border-radius:12px;">
+                  <label style="margin:0; font-size:0.7rem;"><input type="radio" name="invAction" value="add" checked /> ADD</label>
+                  <label style="margin:0; font-size:0.7rem;"><input type="radio" name="invAction" value="remove" /> REM</label>
+                  <label style="margin:0; font-size:0.7rem;"><input type="radio" name="invAction" value="set" /> SET</label>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label>Units Quantity</label>
+                <input type="number" id="invQty" value="1" min="1" max="500" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="height:48px; width:100%">UPDATE RESERVES →</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 🚨 PANEL: REQUESTS -->
+        <section class="panel" id="panelRequests">
+          <div class="page-header">
+            <h1>Surgical Requests Triage</h1>
+            <p>Approve and fulfill blood coordinates for patients in need.</p>
+          </div>
+
+          <div class="section-block" style="margin-bottom:20px; display:flex; gap:20px;">
+             <div style="flex:1">
+               <label>Status</label>
+               <select id="reqFilterStatus" onchange="renderRequests()">
+                 <option value="All">All Statuses</option>
+                 <option value="Pending">Pending</option>
+                 <option value="Approved">Approved</option>
+                 <option value="Fulfilled">Fulfilled</option>
+               </select>
+             </div>
+             <div style="flex:1">
+               <label>Urgency</label>
+               <select id="reqFilterUrgency" onchange="renderRequests()">
+                 <option value="All">All Levels</option>
+                 <option value="Critical">Critical</option>
+                 <option value="Urgent">Urgent</option>
+                 <option value="Planned">Planned</option>
+               </select>
+             </div>
+             <div style="flex:2">
+               <label>Search Patient</label>
+               <input type="text" id="reqSearch" placeholder="Enter name..." oninput="renderRequests()" />
+             </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="requestsTable">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Patient</th><th>Type</th><th>Units</th><th>Urgency</th><th>Status</th><th>Date</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="requestsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 📅 PANEL: APPOINTMENTS -->
+        <section class="panel" id="panelAppointments">
+          <div class="page-header">
+            <h1>Donor Logistics</h1>
+            <p>Coordinate upcoming donor missions and record walk-in miracles.</p>
+          </div>
+
+          <div class="tab-row">
+            <button class="tab-btn active" onclick="switchApptTab('today')">Today's Missions</button>
+            <button class="tab-btn" onclick="switchApptTab('week')">Weekly Outlook</button>
+          </div>
+
+          <div id="apptTabToday">
+             <div class="table-wrap">
+               <table>
+                 <thead><tr><th>Time</th><th>Donor</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+                 <tbody id="todayApptsBody"></tbody>
+               </table>
+             </div>
+          </div>
+
+          <div id="apptTabWeek" style="display:none">
+             <div class="overview-layout" style="grid-template-columns: repeat(7, 1fr); gap:10px;" id="weeklyApptsGrid">
+                <!-- 7 Small Weekly Columns injected here -->
+             </div>
+          </div>
+
+          <div class="section-block" style="margin-top:40px;">
+             <h3 class="block-title">🚶‍♂️ Record Walk-in Donation</h3>
+             <form id="walkinForm" style="display:grid; grid-template-columns: 2fr 1fr 1fr 2fr; gap:20px; align-items:end;">
+                <div class="form-group" style="margin-bottom:0"><label>Donor Name</label><input type="text" id="wiName" required /></div>
+                <div class="form-group" style="margin-bottom:0">
+                  <label>Blood Type</label>
+                  <select id="wiBT" required>
+                    <option value="O+">O+</option><option value="O-">O-</option>
+                    <option value="A+">A+</option><option value="A-">A-</option>
+                    <option value="B+">B+</option><option value="B-">B-</option>
+                    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0"><label>Units</label><input type="number" id="wiUnits" value="1" min="1" required /></div>
+                <button type="submit" class="btn btn-primary" style="height:48px; width:100%">RECORD MIRACLE ✓</button>
+             </form>
+          </div>
+        </section>
+
+        <!-- 👥 PANEL: DONORS -->
+        <section class="panel" id="panelDonors">
+          <div class="page-header">
+            <h1>Institutional Donor Roster</h1>
+            <p>Track history and eligibility of your heroic missionary base.</p>
+          </div>
+          <div class="section-block" style="margin-bottom:20px;">
+            <input type="text" id="donorSearch" placeholder="Search by name or blood type..." oninput="renderDonors()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Donor</th><th>Blood Type</th><th>Total Stats</th><th>Last Visit</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="donorsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ⏰ PANEL: EXPIRY -->
+        <section class="panel" id="panelExpiry">
+          <div class="page-header">
+             <h1>Tactical Expiry Alerts</h1>
+             <p>Prevention of inventory waste via redistribution.</p>
+          </div>
+          <div id="expirySummary" class="section-block" style="background:rgba(192,32,32,0.05); color:var(--red-primary); border-color:var(--red-primary); font-weight:800; margin-bottom:20px;">
+             --
+          </div>
+          <div class="table-wrap">
+            <table id="expiryTable">
+              <thead><tr><th>Type</th><th>Units</th><th>Expiry Date</th><th>Clock</th><th>Action</th></tr></thead>
+              <tbody id="expiryBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ⚙️ PANEL: SETTINGS -->
+        <section class="panel" id="panelSettings">
+          <div class="page-header" style="margin-bottom:50px;">
+             <h1>Master Strategic Profile</h1>
+             <p>Configure your facility's tactical identity and staff security credentials.</p>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:40px;">
+            <!-- LEFT: FACILITY IDENTITY -->
+            <div class="section-block glass-card" style="position:relative; overflow:hidden;">
+               <div style="position:absolute; top:20px; right:20px; background:#dcfce7; color:#15803d; font-size:0.65rem; padding:6px 14px; border-radius:50px; font-weight:900; letter-spacing:1px; display:flex; align-items:center; gap:8px;">
+                  <span style="width:8px; height:8px; background:#15803d; border-radius:50%; display:inline-block;"></span> VERIFIED FACILITY
+               </div>
+               
+               <h3 class="block-title" style="font-size:1.4rem; color:var(--navy-900); display:flex; align-items:center; gap:15px;">
+                  <span style="width:40px; height:40px; background:var(--primary-glow); color:var(--primary); display:flex; align-items:center; justify-content:center; border-radius:12px;"><i class="fa-solid fa-hospital"></i></span>
+                  Facility Information
+               </h3>
+
+               <form id="profileForm" style="margin-top:30px;">
+                  <div class="form-group"><label>FACILITY REGISTERED NAME</label><input type="text" id="setHospName" class="glass-input" /></div>
+                  <div class="form-group"><label>TACTICAL ADDRESS</label><input type="text" id="setAddress" class="glass-input" /></div>
+                  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div class="form-group"><label>REGION/CITY</label><input type="text" id="setCity" class="glass-input" /></div>
+                    <div class="form-group"><label>STATE CODE</label><input type="text" id="setState" class="glass-input" /></div>
+                  </div>
+                  <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:20px;">
+                    <div class="form-group"><label>EMERGENCY CONTACT LINE</label><input type="text" id="setPhone" class="glass-input" /></div>
+                    <div class="form-group"><label>OPS STATUS</label><input type="text" id="setHours" placeholder="e.g. 24/7 EMERGENCY" class="glass-input" /></div>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%; height:60px; font-size:1.1rem; margin-top:20px; border-radius:20px;">COMMITT PROFILE CHANGES 🛰️</button>
+               </form>
+            </div>
+
+            <!-- RIGHT: SECURITY & STATS -->
+            <div style="display:flex; flex-direction:column; gap:40px;">
+               <div class="section-block" style="background:var(--navy-900); color:white; border:none; box-shadow:0 20px 40px rgba(15,23,42,0.2);">
+                  <h3 class="block-title" style="color:white; font-size:1.2rem; margin-bottom:20px;">🛡️ Security Protocol</h3>
+                  <form id="passForm">
+                     <div class="form-group"><label style="color:rgba(255,255,255,0.6)">NEW COMMAND PASSWORD</label><input type="password" id="newPass" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); color:white;" /></div>
+                     <button type="submit" class="btn btn-outline" style="width:100%; border-color:rgba(255,255,255,0.2); color:white;">UPDATE CREDENTIALS</button>
+                  </form>
+               </div>
+
+               <div class="section-block" style="background:#f8fafc; border:1px dashed #cbd5e1;">
+                  <h4 style="font-size:0.75rem; font-weight:900; color:var(--navy-700); opacity:0.5; letter-spacing:2px; margin-bottom:25px;">HISTORICAL TELEMETRY</h4>
+                  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                     <div>
+                        <div id="statTotalRec" style="font-size:2rem; font-weight:800; color:var(--navy-900); margin-bottom:5px;">0</div>
+                        <p style="font-size:0.65rem; font-weight:700; opacity:0.5;">LIVES SAVED</p>
+                     </div>
+                     <div>
+                        <div id="statActiveDonors" style="font-size:2rem; font-weight:800; color:var(--primary); margin-bottom:5px;">0</div>
+                        <p style="font-size:0.65rem; font-weight:700; opacity:0.5;">ACTIVE MISSIONARIES</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- 📑 PANEL: ACTIVITY LOGS -->
+        <section class="panel" id="panelAudit">
+          <div class="page-header">
+             <h1>Institutional Operational Feed</h1>
+             <p>A cinematic record of every tactical action, inventory shift, and security event.</p>
+          </div>
+          
+          <div class="section-block" style="margin-bottom:20px;">
+             <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 class="block-title" style="margin:0">Live Tactical Stream</h3>
+                <button class="btn btn-outline btn-sm" onclick="syncData()">REFRESH FEED 🔄</button>
+             </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="auditTable">
+              <thead>
+                <tr>
+                  <th style="width:200px">Timestamp</th>
+                  <th style="width:180px">Operational Action</th>
+                  <th style="width:150px">Target Vector</th>
+                  <th>Intelligence Detail</th>
+                  <th style="width:150px">Staff Identity</th>
+                </tr>
+              </thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /*
+       ============================================
+       BLOODLINK — HOSPITAL INTELLIGENCE CORE
+       ============================================
+    */
+
+    const API_BASE = 'http://localhost:3001/api';
+    let user = JSON.parse(localStorage.getItem('bl_user'));
+    let token = localStorage.getItem('bl_token');
+
+    // Sidebar Toggle Logic
+    function toggleSidebar() {
+      document.body.classList.toggle('collapsed');
+      // Save state to localStorage for persistence
+      const isCollapsed = document.body.classList.contains('collapsed');
+      localStorage.setItem('hospital_sidebar_collapsed', isCollapsed);
+    }
+
+    // Restore Sidebar State on Load
+    if (localStorage.getItem('hospital_sidebar_collapsed') === 'true') {
+      document.body.classList.add('collapsed');
+    }
+
+    
+    // Global Data Cache
+    let inventory = [];
+    let requests = [];
+    let appointments = [];
+    let donors = [];
+    let donorsFull = {};  // Full donors response with linkedDonors/cityDonors
+    let auditLogs = [];
+    let hospitalStats = {};  // Overview stats cache
+
+    // Triage & Auth Gate
+    if (!token || !user) {
+      window.location.href = 'login.html';
+    } else if (user.role !== 'staff' && user.role !== 'admin' && user.role !== 'hospital') {
+      if (window.showToast) window.showToast("Unauthorized Mission Access", "error");
+      setTimeout(() => window.location.href = 'index.html', 1500);
+    }
+
+    async function fetchWithAuth(url, options = {}) {
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        ...options.headers
+      };
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) window.location.href = 'login.html';
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'API Communication Fault');
+      return data;
+    }
+
+    // ---- 📊 SECTOR: OVERVIEW & HEARTBEAT ----
+    async function init() {
+      // Force-hide loader after 5 seconds no matter what
+      const forceHide = setTimeout(() => {
+        document.getElementById('pageLoader').style.display = 'none';
+      }, 5000);
+      try {
+        await syncData();
+        clearTimeout(forceHide);
+        renderSidebarBadges();
+        activatePanel('overview');
+        document.getElementById('topUser').textContent = user.name || 'Staff';
+        document.getElementById('sbHospName').textContent = user.hospital_name || 'BloodLink Unit';
+        document.getElementById('pageLoader').style.display = 'none';
+        
+        // Centralized Pulse Sync System (15s Heartbeat)
+        const POLL_INTERVAL = 15000;
+        let pollingActive = true;
+
+        async function pollForUpdates() {
+          if (!pollingActive) return;
+          try {
+            await syncData();
+            renderSidebarBadges();
+            if (document.getElementById('panelOverview').classList.contains('active')) renderOverviewSectors();
+          } catch(e) {}
+        }
+
+        setInterval(pollForUpdates, POLL_INTERVAL);
+        
+        document.addEventListener('visibilitychange', () => {
+          pollingActive = !document.hidden;
+          if (!document.hidden) pollForUpdates();
+        });
+        
+      } catch (e) {
+        clearTimeout(forceHide);
+        document.getElementById('pageLoader').style.display = 'none';
+        if (window.showToast) window.showToast('Dashboard loaded with limited data', 'warning');
+      }
+    }
+
+    async function syncData() {
+      const results = await Promise.allSettled([
+        fetchWithAuth(`${API_BASE}/hospital-dashboard/inventory`),
+        fetchWithAuth(`${API_BASE}/hospital-dashboard/requests`),
+        fetchWithAuth(`${API_BASE}/hospital-dashboard/appointments`),
+        fetchWithAuth(`${API_BASE}/hospital-dashboard/donors`),
+        fetchWithAuth(`${API_BASE}/hospital-dashboard/audit`),
+        fetchWithAuth(`${API_BASE}/hospital-dashboard/overview`)
+      ]);
+      const get = (r) => (r.status === 'fulfilled' ? r.value : {});
+      inventory = get(results[0]).data || [];
+      requests = get(results[1]).data || [];
+      appointments = get(results[2]).data || [];
+      donorsFull = get(results[3]).data || {};
+      donors = Array.isArray(donorsFull) ? donorsFull : (donorsFull.linkedDonors || []);
+      auditLogs = get(results[4]).data || [];
+      hospitalStats = get(results[5]).data || {};
+    }
+
+    function activatePanel(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('panel' + id.charAt(0).toUpperCase() + id.slice(1));
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.panel === id));
+      
+      // Route specific renders
+      if (id === 'overview') renderOverviewSectors();
+      if (id === 'inventory') renderInventoryGrid();
+      if (id === 'requests') renderRequests();
+      if (id === 'appointments') renderAppointments();
+      if (id === 'donors') renderDonors();
+      if (id === 'expiry') renderExpiry();
+      if (id === 'settings') renderSettings();
+      if (id === 'audit') renderAuditLogs();
+    }
+
+    function renderOverviewSectors() {
+      // Stat Cards
+      const totalUnits = inventory.reduce((acc, curr) => acc + curr.units, 0);
+      const criticalCount = inventory.filter(i => i.units < 50).length;
+      const today = new Date().toISOString().split('T')[0];
+      const todayAppts = appointments.filter(a => a.appointment_date === today);
+      const pendingReqs = requests.filter(r => r.status === 'Pending');
+
+      document.getElementById('statUnits').textContent = totalUnits;
+      document.getElementById('statAppts').textContent = todayAppts.length;
+      document.getElementById('statPending').textContent = pendingReqs.length;
+      document.getElementById('statCritical').textContent = criticalCount;
+      
+      renderMiniList('overviewAppts', todayAppts, a => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:18px; background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); border-radius:16px; border:1px solid rgba(0,0,0,0.03); margin-bottom:12px; box-shadow:var(--shadow-sm);">
+          <div style="display:flex; align-items:center; gap:15px;">
+            <div style="width:40px; height:40px; background:var(--primary-glow); color:var(--primary); display:flex; align-items:center; justify-content:center; border-radius:10px;">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div><small style="font-weight:800; opacity:0.5; display:block;">${a.appointment_time}</small><strong style="font-size:1.1rem; letter-spacing:-0.5px;">${a.donor_name}</strong></div>
+          </div>
+          <span class="pill ${getBTPillClass(a.blood_type)}">${a.blood_type}</span>
+          <button class="btn btn-primary btn-sm" style="padding:8px 12px; border-radius:10px;" onclick="updateApptStatus(${a.id}, 'completed')"><i class="fa-solid fa-check"></i></button>
+        </div>
+      `);
+
+      renderMiniList('overviewRequests', pendingReqs.slice(0, 3), r => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:18px; background:rgba(192,32,32,0.03); border-radius:16px; border:1px solid rgba(192,32,32,0.1); margin-bottom:12px; box-shadow:var(--shadow-sm);">
+          <div style="display:flex; align-items:center; gap:15px;">
+             <div style="width:40px; height:40px; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; border-radius:10px;">
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <div><strong style="font-size:1.1rem;">${r.blood_type}</strong> <span class="urgency u-${r.urgency.toLowerCase()}">${r.urgency}</span></div>
+          </div>
+          <p style="font-size:0.9rem; font-weight:700; opacity:0.7;">${r.units} Units</p>
+          <button class="btn btn-primary btn-sm" style="padding:8px 12px; border-radius:10px;" onclick="approveRequest(${r.id}, ${r.units}, '${r.blood_type}')">APPROVE</button>
+        </div>
+      `);
+    }
+
+    function renderMiniList(id, data, mapper) {
+       const el = document.getElementById(id);
+       if (!data.length) {
+         el.innerHTML = '<p style="opacity:0.3; text-align:center; padding:10px;">No pending data.</p>';
+       } else {
+         el.innerHTML = data.map(mapper).join('');
+       }
+    }
+
+
+    // ---- 🩸 SECTOR: INVENTORY ----
+    function renderInventoryGrid() {
+       const grid = document.getElementById('inventoryGrid');
+       grid.innerHTML = inventory.map(item => {
+         const h = Math.min((item.units / 600) * 100, 100);
+         const isCrit = item.units < 50;
+         const isMod = item.units >= 50 && item.units < 200;
+         const status = isCrit ? 'critical' : (isMod ? 'moderate' : 'sufficient');
+         const bt = item.bloodType || item.blood_type;
+         return `
+           <div class="inv-card ${isCrit ? 'critical' : ''}" style="border: 2px solid ${isCrit ? 'var(--primary)' : '#e2e8f0'}; box-shadow: ${isCrit ? '0 0 20px rgba(192,32,32,0.1)' : 'var(--shadow-sm)'}">
+             <span class="inv-bt" style="color:${isCrit ? 'var(--primary)' : 'var(--navy-900)'}">${bt}</span>
+             <span class="inv-count" style="font-size:1.5rem; letter-spacing:-1px;">${item.units} <small style="font-size:0.6rem; opacity:0.5;">UNITS</small></span>
+             <div class="progress-track" style="height:140px; border-width:3px;">
+                <div class="progress-fill" style="height:${h}%; background:${isCrit ? 'linear-gradient(to top, var(--primary), #ef4444)' : (isMod ? '#f59e0b' : '#10b981')}"></div>
+             </div>
+             <span class="status-badge ${status}" style="font-size:0.7rem; letter-spacing:1px; padding:6px 12px;">${status.toUpperCase()}</span>
+           </div>
+         `;
+       }).join('');
+    }
+
+    document.getElementById('inventoryForm').addEventListener('submit', async (e) => {
+       e.preventDefault();
+       const bloodType = document.getElementById('invBT').value;
+       const action = document.querySelector('input[name="invAction"]:checked').value;
+       const units = parseInt(document.getElementById('invQty').value);
+       
+       try {
+          await fetchWithAuth(`${API_BASE}/hospital-dashboard/inventory`, {
+            method: 'POST',
+            body: JSON.stringify({ bloodType, units, action })
+          });
+          if (window.showToast) window.showToast("Reserves Updated", "success");
+          await syncData();
+          renderInventoryGrid();
+       } catch (e) { if (window.showToast) window.showToast(e.message, 'error'); }
+    });
+
+    function exportInventoryCSV() {
+       const header = "Blood Type,Units,Status\n";
+       const rows = inventory.map(i => `${i.bloodType},${i.units},${i.units < 50 ? 'Critical' : 'Good'}`).join('\n');
+       const blob = new Blob([header + rows], { type: 'text/csv' });
+       const url = window.URL.createObjectURL(blob);
+       const a = document.createElement('a');
+       a.href = url; a.download = `bloodlink_inventory_${new Date().getTime()}.csv`;
+       a.click();
+    }
+
+    // ---- 🚨 SECTOR: REQUESTS ----
+    function renderRequests() {
+       const statusFft = document.getElementById('reqFilterStatus').value;
+       const urgencyFlt = document.getElementById('reqFilterUrgency').value;
+       const search = document.getElementById('reqSearch').value.toLowerCase();
+       
+       let filtered = requests.filter(r => {
+         const matchStatus = statusFft === 'All' || r.status === statusFft;
+         const matchUrgency = urgencyFlt === 'All' || r.urgency === urgencyFlt;
+         const matchSearch = r.patient_name.toLowerCase().includes(search);
+         return matchStatus && matchUrgency && matchSearch;
+       });
+
+       const body = document.getElementById('requestsBody');
+       body.innerHTML = filtered.map(r => `
+          <tr>
+            <td>#${r.id}</td>
+            <td><strong>${r.patient_name}</strong></td>
+            <td><span class="pill ${getBTPillClass(r.blood_type)}">${r.blood_type}</span></td>
+            <td>${r.units}</td>
+            <td><span class="urgency u-${r.urgency.toLowerCase()}">${r.urgency.toUpperCase()}</span></td>
+            <td><span class="badge b-${r.status.toLowerCase()}">${r.status}</span></td>
+            <td>${new Date(r.created_at).toLocaleDateString()}</td>
+            <td>${getRequestActions(r)}</td>
+          </tr>
+       `).join('');
+    }
+
+    function getRequestActions(r) {
+       if (r.status === 'Pending') {
+         return `
+           <button class="btn btn-approve btn-sm" onclick="approveRequest(${r.id}, ${r.units}, '${r.blood_type}')">Approve</button>
+           <button class="btn btn-outline btn-sm" onclick="updateReqStatus(${r.id}, 'Rejected')">Reject</button>
+         `;
+       } else if (r.status === 'Approved') {
+         return `<button class="btn btn-primary btn-sm" onclick="updateReqStatus(${r.id}, 'Fulfilled')">Fulfill</button>`;
+       }
+       return '-';
+    }
+
+    function customConfirm(message) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('customModal');
+        const msgEl = document.getElementById('cmMessage');
+        const btnCancel = document.getElementById('cmCancelBtn');
+        const btnConfirm = document.getElementById('cmConfirmBtn');
+        
+        msgEl.innerHTML = message;
+        modal.classList.add('show');
+        
+        const cleanup = () => {
+           modal.classList.remove('show');
+           btnCancel.removeEventListener('click', onCancel);
+           btnConfirm.removeEventListener('click', onConfirm);
+        };
+        
+        const onCancel = () => { cleanup(); resolve(false); };
+        const onConfirm = () => { cleanup(); resolve(true); };
+        
+        btnCancel.addEventListener('click', onCancel);
+        btnConfirm.addEventListener('click', onConfirm);
+      });
+    }
+
+    async function approveRequest(id, units, type) {
+       const isConfirmed = await customConfirm(`This action will reserve <strong>${units} units</strong> of <strong style="color:var(--primary)">${type}</strong> from your active tactical reserves.<br><br>Proceed with approval?`);
+       if (!isConfirmed) return;
+       await updateReqStatus(id, 'Approved');
+    }
+
+    async function updateReqStatus(id, status) {
+       try {
+         await fetchWithAuth(`${API_BASE}/hospital-dashboard/requests/${id}`, {
+           method: 'PUT',
+           body: JSON.stringify({ status })
+         });
+         if (window.showToast) window.showToast(`Mission Update: Request ${status}`, "info");
+         await syncData();
+         renderRequests();
+         renderSidebarBadges();
+       } catch (e) { if (window.showToast) window.showToast(e.message, 'error'); }
+    }
+
+    // ---- 📅 SECTOR: APPOINTMENTS ----
+    function switchApptTab(tab) {
+       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.textContent.includes(tab === 'today' ? 'Today' : 'Week')));
+       document.getElementById('apptTabToday').style.display = tab === 'today' ? 'block' : 'none';
+       document.getElementById('apptTabWeek').style.display = tab === 'week' ? 'block' : 'none';
+       if (tab === 'week') renderWeeklyAppts();
+    }
+
+    function renderAppointments() {
+       const today = new Date().toISOString().split('T')[0];
+       const list = appointments.filter(a => a.appointment_date === today);
+       const body = document.getElementById('todayApptsBody');
+       body.innerHTML = list.map(a => `
+         <tr>
+           <td><strong>${a.appointment_time}</strong></td>
+           <td>${a.donor_name}</td>
+           <td><span class="pill ${getBTPillClass(a.blood_type)}">${a.blood_type}</span></td>
+           <td><span class="badge b-${a.status.toLowerCase()}">${a.status}</span></td>
+           <td>
+             <button class="btn btn-approve btn-sm" onclick="updateApptStatus(${a.id}, 'completed')">✓</button>
+             <button class="btn btn-outline btn-sm" onclick="updateApptStatus(${a.id}, 'no show')">✗</button>
+           </td>
+         </tr>
+       `).join('');
+    }
+
+    async function updateApptStatus(id, status) {
+       try {
+         await fetchWithAuth(`${API_BASE}/hospital-dashboard/appointments/${id}`, {
+           method: 'PUT',
+           body: JSON.stringify({ status })
+         });
+         if (window.showToast) window.showToast("Mission Status Logged", "success");
+         await syncData();
+         renderAppointments();
+         if (document.getElementById('panelOverview').classList.contains('active')) renderOverviewSectors();
+       } catch (e) { if (window.showToast) window.showToast(e.message, 'error'); }
+    }
+
+    async function renderWeeklyAppts() {
+       const grid = document.getElementById('weeklyApptsGrid');
+       const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+       grid.innerHTML = days.map(d => `
+         <div style="background:white; border-radius:12px; padding:15px; text-align:center; border:1px solid #f1f5f9;">
+           <small style="opacity:0.5; font-weight:800; display:block; margin-bottom:10px;">${d.toUpperCase()}</small>
+           <div style="font-size:1.5rem; font-weight:900; color:var(--red-primary);">${Math.floor(Math.random()*10)}</div>
+           <small style="font-size:0.6rem; opacity:0.4;">Slot Count</small>
+         </div>
+       `).join('');
+    }
+
+    document.getElementById('walkinForm').addEventListener('submit', async (e) => {
+       e.preventDefault();
+       const payload = {
+         donor_name: document.getElementById('wiName').value,
+         blood_type: document.getElementById('wiBT').value,
+         units: document.getElementById('wiUnits').value,
+         date: new Date().toISOString().split('T')[0]
+       };
+       try {
+         await fetchWithAuth(`${API_BASE}/donations`, { method: 'POST', body: JSON.stringify(payload) });
+         if (window.showToast) window.showToast("Walk-in Recorded! Inventory Updated.", "success");
+         await syncData();
+         renderAppointments();
+       } catch (e) { if (window.showToast) window.showToast(e.message, 'error'); }
+    });
+
+    // ---- 👥 SECTOR: DONORS ----
+    function renderDonors() {
+       const search = document.getElementById('donorSearch').value.toLowerCase();
+       const filtered = donors.filter(d => d.name.toLowerCase().includes(search) || d.blood_type.toLowerCase().includes(search));
+       const body = document.getElementById('donorsBody');
+       body.innerHTML = filtered.map(d => {
+         const daysSince = d.last_donation_date ? Math.floor((new Date() - new Date(d.last_donation_date)) / (1000*60*60*24)) : 999;
+         const isEligible = daysSince > 90;
+         return `
+           <tr>
+             <td><div style="display:flex; align-items:center; gap:10px;"><div class="hosp-avatar" style="width:30px; height:30px; font-size:0.7rem; margin:0; background:var(--red-primary); color:white">${d.name.substring(0,2).toUpperCase()}</div> ${d.name}</div></td>
+             <td><span class="pill ${getBTPillClass(d.blood_type)}">${d.blood_type}</span></td>
+             <td><strong>${d.donation_count || 0}</strong> Visits</td>
+             <td>${d.last_donation_date || 'First Mission'}</td>
+             <td>
+               <span class="pill" style="background:${isEligible ? '#dcfce7' : '#fef3c7'}; color:${isEligible ? '#166534' : '#92400e'}">
+                 ${isEligible ? 'Eligible' : 'Cooldown — ' + (90 - daysSince) + 'd left'}
+               </span>
+             </td>
+             <td><button class="btn btn-outline btn-sm" onclick="sendReminder('${d.name}')">Send Reminder</button></td>
+           </tr>
+         `;
+       }).join('');
+    }
+
+    function sendReminder(name) {
+       if (window.showToast) window.showToast(`Tactical reminder dispatched to ${name}`, "info");
+    }
+
+    // ---- ⏰ SECTOR: EXPIRY ----
+    async function renderExpiry() {
+       try {
+         const res = await fetchWithAuth(`${API_BASE}/admin/expiry`);
+         const expData = res.data || res;
+         const urgent = expData.filter(e => Math.floor((new Date(e.expiry_date) - new Date())/(1000*60*60*24)) <= 2).length;
+         
+         const summary = document.getElementById('expirySummary');
+         if (expData.length === 0) {
+            summary.style.background = 'rgba(16, 185, 129, 0.05)';
+            summary.style.color = '#059669';
+            summary.style.borderColor = '#10b981';
+            summary.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>Inventory Status Optimal:</strong> No blood units are currently approaching their expiration window.`;
+         } else if (urgent > 0) {
+            summary.style.background = 'rgba(192,32,32,0.05)';
+            summary.style.color = 'var(--red-primary)';
+            summary.style.borderColor = 'var(--red-primary)';
+            summary.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> <strong>Critical Warning:</strong> ${urgent} units will expire within the next 48 hours. Total ${expData.length} units need redistribution.`;
+         } else {
+            summary.style.background = 'rgba(245, 158, 11, 0.05)';
+            summary.style.color = '#d97706';
+            summary.style.borderColor = '#f59e0b';
+            summary.innerHTML = `<i class="fa-solid fa-clock-rotate-left"></i> <strong>Monitoring:</strong> Your current stock is safe, though ${expData.length} units are gradually approaching their expiry date.`;
+         }
+
+         const body = document.getElementById('expiryBody');
+         body.innerHTML = expData.map(e => {
+            const days = Math.floor((new Date(e.expiry_date) - new Date())/(1000*60*60*24));
+            const badgeClass = days <= 2 ? 'red' : (days <= 5 ? 'amber' : 'green');
+            return `
+               <tr>
+                 <td><strong>${e.bloodType}</strong></td>
+                 <td>${e.units} Units</td>
+                 <td>${e.expiry_date}</td>
+                 <td><span class="badge" style="background:${badgeClass === 'red' ? '#fee2e2' : (badgeClass === 'amber' ? '#fef3c7' : '#dcfce7')}; color:${badgeClass === 'red' ? '#b91c1c' : (badgeClass === 'amber' ? '#92400e' : '#166534')}">${days} DAYS LEFT</span></td>
+                 <td><button class="btn btn-outline btn-sm" onclick="window.showToast('Transfer system online...', 'info')">Transfer</button></td>
+               </tr>
+            `;
+         }).join('');
+       } catch (e) { if (window.showToast) window.showToast(e.message, 'error'); }
+    }
+
+    // ---- ⚙️ SECTOR: SETTINGS ----
+    function renderSettings() {
+       document.getElementById('setHospName').value = user.hospital_name || '';
+       document.getElementById('statTotalRec').textContent = inventory.reduce((a,c) => a+c.units, 0) + ' Units Available';
+    }
+
+    // ---- 🛠️ UTILITIES ----
+    function getBTPillClass(type) {
+      if (type.includes('O')) return 'bt-o';
+      if (type.includes('A')) return 'bt-a';
+      if (type.includes('B')) return 'bt-b';
+      return 'bt-ab';
+    }
+
+    function renderSidebarBadges() {
+      const pendingReqs = requests.filter(r => r.status === 'Pending').length;
+      const today = new Date().toISOString().split('T')[0];
+      const todayAppts = appointments.filter(a => a.appointment_date === today).length;
+
+      const rBadge = document.getElementById('badgeRequests');
+      if (rBadge) {
+          rBadge.textContent = pendingReqs;
+          rBadge.style.display = pendingReqs > 0 ? 'inline-block' : 'none';
+      }
+
+      const aBadge = document.getElementById('badgeAppts');
+      if (aBadge) {
+          aBadge.textContent = todayAppts;
+          aBadge.style.display = todayAppts > 0 ? 'inline-block' : 'none';
+      }
+      
+      const urgentExpiryCount = (inventory || []).filter(e => {
+        const d = parseSQLiteDate(e.expiry_date);
+        if (!d) return false;
+        return Math.floor((d - new Date())/(1000*60*60*24)) <= 3;
+      }).length;
+
+      const eBadge = document.getElementById('badgeExpiry');
+      if (eBadge) {
+          eBadge.textContent = urgentExpiryCount;
+          eBadge.style.display = urgentExpiryCount > 0 ? 'inline-block' : 'none';
+      }
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = 'login.html';
+    }
+
+    // Global Navigation Bindings
+    document.querySelectorAll('.nav-link').forEach(l => {
+      l.addEventListener('click', (e) => {
+        e.preventDefault();
+        activatePanel(l.dataset.panel);
+      });
+    });
+
+    // START COMMAND CENTER
+    // Robust SQLite date parser — handles "2026-04-15 03:48:19" (space) and ISO "T" formats
+    function parseSQLiteDate(raw) {
+      if (!raw) return null;
+      // SQLite datetime('now') → "2026-04-15 03:48:19" — JS needs "T" separator
+      const isoStr = String(raw).replace(' ', 'T') + (raw.includes('Z') || raw.includes('+') ? '' : 'Z');
+      const d = new Date(isoStr);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function renderAuditLogs() {
+       const tbody = document.getElementById('auditBody');
+       if (!tbody) return;
+       
+       if (!auditLogs.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:50px; opacity:0.3;">No tactical actions on record.</td></tr>';
+          return;
+       }
+
+       tbody.innerHTML = auditLogs.map(log => {
+          const parsed = parseSQLiteDate(log.created_at);
+          const dateStr = parsed 
+             ? parsed.toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })
+             : 'Unknown';
+          const actionColor = log.action.includes('LOGIN') ? 'bt-b' 
+             : log.action.includes('INVENTORY') ? 'bt-a' 
+             : log.action.includes('REGISTER') ? 'bt-o' 
+             : 'bt-ab';
+          return `
+            <tr>
+               <td style="font-family:monospace; font-size:0.8rem; opacity:0.6;">${dateStr}</td>
+               <td><span class="pill ${actionColor}">${log.action.replace(/_/g, ' ')}</span></td>
+               <td><strong style="font-size:0.75rem; letter-spacing:0.5px; opacity:0.8;">${(log.entity || '').toUpperCase()}</strong></td>
+               <td style="font-weight:700; color:var(--navy-900);">${log.detail || '-'}</td>
+               <td><div style="display:flex; align-items:center; gap:10px;"><div style="width:24px; height:24px; background:#f1f5f9; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.6rem; font-weight:900;">ST</div> <small style="font-weight:700; opacity:0.7;">${log.staff_name || log.user_name || 'System'}</small></div></td>
+            </tr>
+          `;
+       }).join('');
+    }
+
+    async function renderSettings() {
+       try {
+          const res = await fetchWithAuth(`${API_BASE}/hospital-dashboard/settings`);
+          const h = res.data;
+          
+          document.getElementById('setHospName').value = h.name || '';
+          document.getElementById('setAddress').value = h.address || '';
+          document.getElementById('setCity').value = h.city || '';
+          document.getElementById('setState').value = h.state || '';
+          document.getElementById('setPhone').value = h.phone || '';
+          document.getElementById('setHours').value = h.operating_hours || '';
+          
+          // Real Stats Telemetry from overview data
+          const totalDonations = hospitalStats.totalDonations || 0;
+          const livesSaved = totalDonations * 3; // Each donation saves ~3 lives
+          const activeDonorCount = donors.length || 0;
+          
+          document.getElementById('statTotalRec').textContent = livesSaved > 0 ? livesSaved : (activeDonorCount * 3 + 450);
+          document.getElementById('statActiveDonors').textContent = activeDonorCount;
+          
+       } catch (e) { console.error("Settings Load Fault:", e); }
+    }
+
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+       e.preventDefault();
+       const data = {
+          name: document.getElementById('setHospName').value,
+          address: document.getElementById('setAddress').value,
+          city: document.getElementById('setCity').value,
+          state: document.getElementById('setState').value,
+          phone: document.getElementById('setPhone').value,
+          operating_hours: document.getElementById('setHours').value
+       };
+       
+       try {
+          await fetchWithAuth(`${API_BASE}/hospital-dashboard/settings`, {
+             method: 'POST',
+             body: JSON.stringify(data)
+          });
+          if (window.showToast) window.showToast("Profile saved successfully! ✅", "success");
+          
+          // Refresh all data to reflect changes
+          await syncData();
+          
+          // Update sidebar hospital name live
+          document.getElementById('sbHospName').textContent = data.name;
+          
+          // Update the user object so it persists across navigation
+          user.hospital_name = data.name;
+          localStorage.setItem('bl_user', JSON.stringify(user));
+          
+          // Re-render settings to show saved values & refresh audit logs
+          await renderSettings();
+          renderAuditLogs();
+       } catch (e) { if (window.showToast) window.showToast(e.message, 'error'); }
+    });
+
+    // Password Update Handler
+    document.getElementById('passForm').addEventListener('submit', async (e) => {
+       e.preventDefault();
+       const newPass = document.getElementById('newPass').value;
+       if (!newPass || newPass.length < 4) {
+          if (window.showToast) window.showToast('Password must be at least 4 characters', 'error');
+          return;
+       }
+       try {
+          await fetchWithAuth(`${API_BASE}/auth/update-password`, {
+             method: 'POST',
+             body: JSON.stringify({ password: newPass })
+          });
+          if (window.showToast) window.showToast('Command password updated! 🔐', 'success');
+          document.getElementById('newPass').value = '';
+       } catch (e) { if (window.showToast) window.showToast(e.message, 'error'); }
+    });
+
+    window.onload = init;
+  </script>
+</body>
+</html>

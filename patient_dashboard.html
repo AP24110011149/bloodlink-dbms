@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org https://unpkg.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://unpkg.com https://*.unpkg.com https://nominatim.openstreetmap.org https://*.basemaps.cartocdn.com;">
+  <title>Patient Dashboard — BloodLink</title>
+  <meta name="description" content="Manage your blood requests, track status, and find nearby hospitals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css?v=2.2" />
+  <link rel="stylesheet" href="css/dashboard.css?v=2.2" />
+  <link rel="stylesheet" href="css/patient.css?v=2.2" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/api.js?v=2.2"></script>
+  <script src="js/global.js?v=2.2"></script>
+  <script>(() => { if (!BloodAuth.getToken()) window.location.href = 'login.html'; })();</script>
+</head>
+<body class="dashboard-page">
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div style="display:flex; align-items:center;">
+        <button id="desktopOpenBtn" title="Open Sidebar">☰</button>
+        <a href="index.html" class="nav-logo"><span class="logo-drop">🩸</span><span class="logo-text">Blood<span class="logo-accent">Link</span></span></a>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="patient-dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="user-chip"><div class="user-avatar" id="userAvatar">V</div><span id="userName">Vivek</span><button class="btn-sm-ghost" id="globalLogoutBtn">Sign Out</button></div>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <!-- Toggle button inside sidebar for easy closing -->
+      <button class="sb-toggle" id="sbCloseBtn">☰</button>
+      <div class="sidebar-user">
+        <div class="sb-avatar" id="sbAvatar">V</div>
+        <div class="sb-info">
+          <div class="sb-name" id="sbName">Vivek</div>
+          <div class="sb-role">🏥 Patient</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sb-link active" data-panel="overview" id="sbOverview">📊 Overview</a>
+        <a href="#" class="sb-link" data-panel="requests" id="sbRequests">🩸 History</a>
+        <a href="#" class="sb-link" data-panel="availability" id="sbAvailability">🔍 Availability</a>
+        <a href="#" class="sb-link" data-panel="hospitals" id="sbHospitals">🏥 Hospitals</a>
+        <a href="#" class="sb-link" data-panel="profile" id="sbProfile">👤 Profile</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main">
+
+      <!-- OVERVIEW -->
+      <div class="panel active" id="panelOverview">
+        <div class="panel-header">
+          <h1>Welcome, <span id="greetName">Vivek</span> 👋</h1>
+          <p class="panel-subtitle">Manage your requests and track blood donors in real-time.</p>
+        </div>
+        
+        <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
+          <div class="dash-stat">
+            <div class="ds-icon">📋</div>
+            <div class="ds-num" id="statTotalReq">0</div>
+            <div class="ds-label">Total Requests</div>
+          </div>
+          <div class="dash-stat">
+            <div class="ds-icon">✅</div>
+            <div class="ds-num" id="statFulfilledReq">0</div>
+            <div class="ds-label">Fulfilled</div>
+          </div>
+          <div class="dash-stat">
+            <div class="ds-icon">⏳</div>
+            <div class="ds-num" id="statActiveReq">0</div>
+            <div class="ds-label">Active Now</div>
+          </div>
+        </div>
+
+        <!-- PIPELINE TRACKER -->
+        <div class="section-block" id="activeRequestSection" style="display:none">
+          <h3 class="block-title">🟢 Active Request Pipeline</h3>
+          <div class="active-request-tracker">
+            <div class="art-info">
+              <div class="art-detail" id="artDetail">Blood Type: <strong>—</strong> · — Units · <span id="artUrgency" style="font-weight:700">NORMAL</span></div>
+              <div class="art-hospital" id="artHospital">📍 Loading...</div>
+            </div>
+            <div class="request-progress-track" id="pipelineTrack">
+               <!-- Dynamic steps -->
+            </div>
+            <div class="art-donors">
+              <strong id="artMatched">Matched Donors: 0</strong>
+              <p style="font-size:0.82rem;color:var(--text-muted)">We have alerted matching donors in your city.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="block-header">
+            <h3 class="block-title">🚑 Crisis Response</h3>
+          </div>
+          <p style="margin-bottom:20px;color:var(--text-secondary)">Need blood urgently? Our network of 500+ hospitals and 48,000+ donors is ready.</p>
+          <button class="btn-primary" onclick="openRequestModal()">+ New Blood Request</button>
+        </div>
+      </div>
+
+      <!-- REQUEST HISTORY -->
+      <div class="panel" id="panelRequests">
+        <div class="panel-header">
+          <h1>Request History</h1>
+          <p class="panel-subtitle">View and sort all your past and present requests.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="bl-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Blood Type</th>
+                <th>Status</th>
+                <th>Urgency</th>
+                <th>Hospital</th>
+                <th>Matches</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <!-- Dynamic Rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FIND AVAILABILITY -->
+      <div class="panel" id="panelAvailability">
+        <div class="availability-flex-container" style="display: flex; gap: 30px; align-items: stretch;">
+           
+           <!-- LEFT SIDE: SMART RECOMMENDATIONS -->
+           <div class="avail-controls-left" style="flex: 1;">
+              <h1 style="color: var(--navy); font-size: 2.2rem; margin-bottom: 5px;">Nearby Recommendations</h1>
+              <div id="aiRecoStatus" style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
+                 <button id="btnManualSync" class="btn-primary" onclick="requestLocationAndRender()" style="width:fit-content; background:var(--navy); gap:10px; padding:12px 25px; border-radius:50px; font-weight:700; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+                    📍 SYNC MY PRECISE LOCATION
+                 </button>
+                 <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="pulse-dot"></span>
+                    <span style="font-size:0.75rem; color:var(--red-primary); font-weight:700; text-transform:uppercase; letter-spacing:1px;">Click button for High-Accuracy Radar</span>
+                 </div>
+              </div>
+
+              <!-- Top Tier Recommendation -->
+              <div id="recommendedHero" style="background:rgba(220, 53, 69, 0.05); border:2px solid var(--red-primary); border-radius:15px; padding:20px; position:relative; overflow:hidden;">
+                 <div style="position:absolute; top:10px; right:10px; background:var(--red-primary); color:white; font-size:0.65rem; padding:4px 10px; border-radius:50px; font-weight:800; letter-spacing:1px;">CLOSET MATCH</div>
+                 <h2 id="heroName" style="color:var(--navy); font-size:1.2rem; margin-bottom:5px;">Scanning medical network...</h2>
+                 <p id="heroDist" style="font-size:0.85rem; color:var(--grey); margin-bottom:15px;">Locating your GPS signal...</p>
+                 <button class="btn-primary" id="heroBtn" style="padding:10px 20px; font-size:0.8rem; height:auto;">REQUEST BLOOD NOW</button>
+              </div>
+           </div>
+
+           <!-- RIGHT SIDE: MINI RADAR (SYNCED) -->
+           <div class="avail-radar-right" style="width: 320px; flex-shrink: 0;">
+              <!-- Container for Leaflet -->
+              <div id="proximityMap" style="width:100%; height:260px; border-radius:20px; border:1px solid #ddd; z-index: 10; box-shadow: var(--shadow-sm); position: relative; background: #f8fafc;">
+                 <!-- Placeholder Layer -->
+                 <div id="mapPlaceholder" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; font-size:0.8rem; color:#64748b; z-index:20;">
+                    <p>📍 Waiting for Permission</p>
+                    <span style="font-size: 0.65rem; opacity: 0.7;">Please allow location access to activate the proximity radar.</span>
+                 </div>
+              </div>
+              <div id="gpsStatusLabel" style="font-size: 0.7rem; color: #27ae60; text-align: right; margin-top: 8px; font-weight: 800; text-transform: uppercase; display: none;">📡 GPS Locked: PROXIMITY ACTIVE</div>
+           </div>
+
+        </div>
+
+        <div style="margin-top: 40px;">
+           <h3 style="color:var(--navy); font-size:1.1rem; margin-bottom:15px;">Other Reliable Centers Nearby</h3>
+           <div class="availability-results-grid" id="availabilityGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px;">
+              <!-- Smart Sorted Results -->
+           </div>
+        </div>
+      </div>
+
+      <!-- HOSPITAL DIRECTORY -->
+      <div class="panel" id="panelHospitals">
+        <div class="panel-header" style="flex-direction: row; justify-content: space-between; align-items: flex-end; margin-bottom: 30px;">
+           <div class="header-titles">
+              <h1 style="color: var(--navy); font-size: 2.5rem; margin-bottom: 5px;">Hospital Directory</h1>
+           </div>
+           
+           <div class="search-master-wrap">
+              <div class="premium-search-bar">
+                 <span class="p-search-icon">🔍</span>
+                 <input type="text" id="hospSearchInput" placeholder="Search by name, city or pincode..." autocomplete="off" />
+                 <button class="p-search-clear" id="btnHospSearchClear" onclick="clearHospSearch()">✕</button>
+                 <div class="p-search-glow"></div>
+              </div>
+           </div>
+        </div>
+
+        <div class="hospitals-mini-grid" id="hospitalsList">
+           <!-- Hospitals will appear here in small boxes -->
+           <p style="opacity: 0.5; padding: 20px;">⌛ Loading verified medical network...</p>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="panel" id="panelNotifications">
+        <div class="panel-header" style="display:flex;justify-content:space-between;align-items:center">
+          <h1>Notifications</h1>
+          <button class="btn-sm-outline" id="markAllReadBtn">Mark all as read</button>
+        </div>
+        <div class="notif-list" id="notifListContainer">
+           <!-- Dynamic items -->
+        </div>
+      </div>
+
+      <!-- PROFILE SETTINGS -->
+      <div class="panel" id="panelProfile">
+        <div class="panel-header">
+           <h1>Profile & Security</h1>
+           <p class="panel-subtitle">Manage your personal information, emergency contacts, and account security.</p>
+        </div>
+
+        <div class="profile-container">
+           <!-- LEFT SIDE: Identity Card -->
+           <aside class="profile-card-identity">
+              <div class="pi-avatar-wrap">
+                 <div class="pi-avatar" id="profileAvatarBig">PM</div>
+                 <div class="pi-photo-preview" id="photoPreview"></div>
+                 <button class="pi-edit-avatar" id="avatarMenuBtn">📷</button>
+                 <!-- The 'Into' (X) mark to remove photo -->
+                 <button class="pi-remove-photo" id="removePhotoBtn" title="Remove Photo">×</button>
+                 
+                 <!-- Hidden Inputs & Elements -->
+                 <input type="file" id="avatarFileInput" accept="image/*" style="display:none" />
+                 <div class="avatar-action-menu" id="avatarActionMenu">
+                    <button type="button" id="btnCapture">📸 Take Snap</button>
+                    <button type="button" id="btnUpload">📁 Upload File</button>
+                 </div>
+              </div>
+              <h2 id="profileNameBig">Vivek</h2>
+              <p class="pi-email" id="profileEmailBig">patient@bloodlink.com</p>
+              <div class="pi-meta">
+                 <span>Role: <strong>Patient</strong></span>
+                 <span>Joined: <strong>Apr 2026</strong></span>
+              </div>
+              
+              <div class="upgrade-card">
+                 <div class="uc-icon">🩺</div>
+                 <h3>Save Lives?</h3>
+                 <p>Become a certified donor and help your community directly.</p>
+                 <button class="btn-upgrade-action" onclick="window.switchToDonor()">BECOME A DONOR</button>
+              </div>
+           </aside>
+
+           <!-- RIGHT SIDE: Forms -->
+           <div class="profile-form-area" id="profileFormArea">
+              <div class="form-header-row">
+                 <h3 class="section-title">👤 Personal Details</h3>
+                 <button type="button" class="btn-edit-toggle" id="editToggleBtn">✏️ Edit Profile</button>
+              </div>
+
+              <form id="profileUpdateForm" class="view-mode">
+                 <div class="form-section">
+                    <div class="form-grid">
+                       <div class="input-block">
+                          <label>Full Name</label>
+                          <div class="val-display" id="dispName">Loading...</div>
+                          <input type="text" id="profName" class="val-input" />
+                       </div>
+                       <div class="input-block">
+                          <label>Phone Number</label>
+                          <div class="val-display" id="dispPhone">Loading...</div>
+                          <input type="tel" id="profPhone" class="val-input" />
+                       </div>
+                       <div class="input-block">
+                          <label>City</label>
+                          <div class="val-display" id="dispCity">Loading...</div>
+                          <input type="text" id="profCity" class="val-input" />
+                       </div>
+                       <div class="input-block">
+                          <label>Blood Type</label>
+                          <div class="val-display" id="dispBlood">Loading...</div>
+                          <select id="profBlood" class="val-input input-select">
+                             <option value="A+">A+</option>
+                             <option value="A-">A-</option>
+                             <option value="B+">B+</option>
+                             <option value="B-">B-</option>
+                             <option value="AB+">AB+</option>
+                             <option value="AB-">AB-</option>
+                             <option value="O+">O+</option>
+                             <option value="O-">O-</option>
+                             <option value="N/A">Not Specified</option>
+                          </select>
+                       </div>
+                    </div>
+                 </div>
+
+                 <div class="form-section">
+                    <h3 class="section-title">🚨 Emergency Contact</h3>
+                    <div class="form-grid">
+                       <div class="input-block">
+                          <label>Contact Name</label>
+                          <div class="val-display" id="dispEmergencyName">Loading...</div>
+                          <input type="text" id="profEmergencyName" class="val-input" />
+                       </div>
+                       <div class="input-block">
+                          <label>Contact Phone</label>
+                          <div class="val-display" id="dispEmergencyPhone">Loading...</div>
+                          <input type="tel" id="profEmergencyPhone" class="val-input" />
+                       </div>
+                    </div>
+                 </div>
+
+                 <div class="form-section" id="securitySection" style="display:none">
+                    <h3 class="section-title">🔒 Account Security</h3>
+                    <div class="form-grid">
+                       <div class="input-block">
+                          <label>New Password</label>
+                          <input type="password" id="newPass" placeholder="Leave blank to keep current" />
+                       </div>
+                       <div class="input-block">
+                          <label>Confirm Password</label>
+                          <input type="password" id="confNewPass" placeholder="Verify new password" />
+                       </div>
+                    </div>
+                 </div>
+
+                 <div class="form-actions" id="formActions" style="display:none">
+                    <button type="submit" class="btn-profile-save">SAVE ALL CHANGES</button>
+                    <button type="button" class="btn-profile-cancel" id="cancelEditBtn">Cancel</button>
+                 </div>
+              </form>
+           </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- REDESIGNED PREMIUM REQUEST MODAL -->
+   <div class="modal-overlay" id="requestModal">
+      <div class="modal-box">
+         <div class="premium-modal-header">
+            <button class="m-close-btn" onclick="closeRequestModal()">✕</button>
+            <div style="font-size: 0.8rem; font-weight: 800; color: var(--red-primary); letter-spacing: 1.5px; margin-bottom: 10px;">TACTICAL REQUEST</div>
+            <h2>Create Blood Request</h2>
+            <p>Alert the medical network and verified donors across your district.</p>
+         </div>
+
+         <form class="premium-form-body" id="requestForm" onsubmit="handleNewRequest(event)">
+            <div class="p-input-row">
+               <div class="p-field">
+                  <label>🩸 REQUIRED BLOOD TYPE</label>
+                  <select id="reqBloodType" required>
+                     <option value="">Choose...</option>
+                     <option>A+</option><option>A-</option>
+                     <option>B+</option><option>B-</option>
+                     <option>O+</option><option>O-</option>
+                     <option>AB+</option><option>AB-</option>
+                  </select>
+               </div>
+               <div class="p-field">
+                  <label>🔢 UNITS NEEDED</label>
+                  <input type="number" id="reqUnits" placeholder="1" min="1" required />
+               </div>
+            </div>
+
+            <div class="p-field" style="margin-bottom: 25px;">
+               <label>🏥 TARGET HOSPITAL</label>
+               <select id="reqHospital" required>
+                  <option value="">Select Local Center...</option>
+               </select>
+            </div>
+
+            <div class="p-input-row" style="margin-bottom: 25px;">
+               <div class="p-field">
+                  <label>⚡ URGENCY LEVEL</label>
+                  <select id="reqUrgency" required>
+                     <option value="normal">Normal</option>
+                     <option value="urgent">Urgent</option>
+                     <option value="critical">Critical (Immediate)</option>
+                  </select>
+               </div>
+               <div class="p-field">
+                  <label>👤 PATIENT NAME</label>
+                  <input type="text" id="reqPatientName" placeholder="Full name..." required />
+               </div>
+            </div>
+
+            <div class="p-input-row" style="margin-bottom: 25px;">
+               <div class="p-field">
+                  <label>📞 PATIENT PHONE</label>
+                  <input type="tel" id="reqPatientPhone" placeholder="Mobile..." required />
+               </div>
+               <div class="p-field">
+                  <label>🏙️ PATIENT CITY</label>
+                  <input type="text" id="reqPatientCity" placeholder="City..." required />
+               </div>
+            </div>
+
+            <div class="p-field" style="margin-bottom: 30px;">
+               <label>📋 MEDICAL NOTES / REASON</label>
+               <textarea id="reqNotes" rows="2" placeholder="e.g. Surgery, Accident, Trauma..."></textarea>
+            </div>
+
+            <button type="submit" class="p-submit-btn">BROADCAST EMERGENCY REQUEST</button>
+         </form>
+      </div>
+   </div>
+
+   <!-- CAMERA CAPTURE MODAL -->
+   <div class="modal-overlay" id="cameraModal">
+      <div class="modal-box" style="max-width: 450px; text-align: center;">
+         <h2 style="margin-bottom:15px">Capture Profile Photo</h2>
+         <div class="video-wrap" style="background: #000; border-radius: 15px; overflow: hidden; margin-bottom: 20px; aspect-ratio: 1/1;">
+            <video id="webcamView" autoplay playsinline style="width:100%; height:100%; object-fit: cover;"></video>
+            <canvas id="photoCanvas" style="display:none"></canvas>
+         </div>
+         <div style="display:flex; gap: 15px;">
+            <button class="btn-primary" id="snapBtn" style="flex:1">📸 SNAP PHOTO</button>
+            <button class="btn-sm-ghost" onclick="closeCameraModal()" style="padding: 15px 25px;">Cancel</button>
+         </div>
+      </div>
+   </div>
+
+  <!-- HOSPITAL DETAIL MODAL Overlay -->
+  <div class="hospital-modal-overlay" id="hospitalModal">
+    <div class="hospital-modal-content">
+       <div class="hmc-modal-header">
+          <button class="m-close-btn" onclick="closeHospitalModal()" style="z-index: 100;">✕</button>
+          <h2 id="mHospName">Hospital Name</h2>
+          <p id="mHospAddr">📍 Hospital Address, City</p>
+       </div>
+
+       <div class="m-detail-body">
+          <span class="m-section-title">📞 Contact Details</span>
+          <div class="m-contact-grid">
+             <div class="m-contact-item"><strong>Direct Line:</strong> <span id="mHospPhone">+91-XXXXXXXXXX</span></div>
+             <div class="m-contact-item"><strong>Status:</strong> <span style="color:#27ae60; font-weight:700;">● Full Service 24/7</span></div>
+          </div>
+
+          <span class="m-section-title">🩸 Available Blood Inventory (Live Network)</span>
+          <div class="m-inventory-pills" id="mInventoryPills">
+             <!-- Pills will be rendered here -->
+          </div>
+
+          <div class="m-footer-actions" style="margin-top:30px; display:flex; flex-direction:column; gap:12px;">
+             <!-- TWIN ACTION LOCK -->
+             <div style="display:flex; gap:12px;">
+                <button class="btn-primary-glow" id="mEmergencyBtn" style="flex:2; padding:15px; font-size:1rem;">🚨 EMERGENCY: REQUEST BLOOD</button>
+                <button class="btn-outline-sm" id="mBookBtn" style="flex:1; border-radius:12px; font-weight:700;">📅 BOOK SLOT</button>
+             </div>
+          </div>
+       </div>
+    </div>
+  </div>
+
+   <!-- APPOINTMENT / SLOT BOOKING MODAL -->
+   <div class="modal-overlay" id="appointmentModal" style="display:none">
+      <div class="premium-modal-box">
+         <div class="p-modal-header">
+            <button class="m-close-btn" onclick="closeAppointmentModal()">✕</button>
+            <h2>📅 Schedule Medical Slot</h2>
+            <p>Select a preferred date and time for your hospital visit.</p>
+         </div>
+
+         <form class="premium-form-body" id="appointmentForm" onsubmit="handleNewAppointment(event)">
+            <input type="hidden" id="appHospId" />
+            
+            <div class="p-input-row">
+               <div class="p-field">
+                  <label>🏥 SELECTED CENTER</label>
+                  <input type="text" id="appHospName" readonly style="background:rgba(0,0,0,0.05)" />
+               </div>
+            </div>
+
+            <div class="p-input-row">
+               <div class="p-field">
+                  <label>📅 PREFERRED DATE</label>
+                  <input type="date" id="appDate" required />
+               </div>
+               <div class="p-field">
+                  <label>🕒 TIME SLOT</label>
+                  <select id="appTime">
+                     <option value="09:00 AM">09:00 AM</option>
+                     <option value="11:00 AM">11:00 AM</option>
+                     <option value="02:00 PM">02:00 PM</option>
+                     <option value="04:00 PM">04:00 PM</option>
+                  </select>
+               </div>
+            </div>
+
+            <div class="p-field">
+               <label>📝 PURPOSE OF VISIT</label>
+               <input type="text" id="appReason" placeholder="e.g. Blood type verification, Donation check..." />
+            </div>
+
+            <button type="submit" class="btn-primary-glow" style="margin-top:20px;">CONFIRM SCHEDULED SLOT →</button>
+         </form>
+      </div>
+   </div>
+
+   <script src="js/patient-dashboard.js?v=7.0_FINAL_GOD_MODE"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Security: Ignore environment variables
+.env
+
+# Database: Ignore local database files
+server/db/*.sqlite
+server/db/*.sqlite-wal
+server/db/*.sqlite-shm
+
+# Node.js: Ignore dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS: Ignore system files
+.DS_Store
+Thumbs.db
+
+# Deployment / Vercel
+.vercel
+
+# GSD / IDE Temporary files
+.planning/
+scratch/
+temp.html
+.vscode/
+
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

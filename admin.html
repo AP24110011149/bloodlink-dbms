@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — BloodLink</title>
+  <meta name="description" content="BloodLink system administration — analytics, user management, inventory control, and audit logs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="js/api.js"></script>
+  <script>(() => { if (!BloodAuth.getToken()) window.location.href = 'login.html'; })();</script>
+</head>
+<body class="dashboard-page">
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-drop">🩸</span>
+        <span class="logo-text">Blood<span class="logo-accent">Link</span></span>
+      </a>
+      <div class="admin-nav-center">
+        <span class="admin-badge">🛡️ Admin Console</span>
+      </div>
+      <div class="nav-actions">
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatar"><i class="fa-solid fa-circle-user"></i></div>
+          <span id="userName">Admin</span>
+          <button class="btn-sm-ghost" id="globalLogoutBtn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout">
+    <!-- ADMIN SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-user">
+        <div class="sb-avatar" id="sbAvatar"><i class="fa-solid fa-circle-user"></i></div>
+        <div class="sb-info">
+          <div class="sb-name" id="sbName">System Admin</div>
+          <div class="sb-role">🛡️ Administrator</div>
+          <div class="sb-badge gold" style="background:rgba(192,32,32,0.2);color:#fca5a5;border-color:rgba(192,32,32,0.3)">Full Access</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sb-link active" data-panel="overview" id="sbOverview"><span class="sb-icon">📊</span>Analytics Overview</a>
+        <a href="#" class="sb-link" data-panel="inventory" id="sbInventory"><span class="sb-icon">📦</span>Inventory Control</a>
+        <a href="#" class="sb-link" data-panel="users" id="sbUsers"><span class="sb-icon">👥</span>User Management</a>
+        <a href="#" class="sb-link" data-panel="requests" id="sbRequests"><span class="sb-icon">🩸</span>Blood Requests<span class="notif-badge" id="reqBadge" style="display:none">0</span></a>
+        <a href="#" class="sb-link" data-panel="hospitals" id="sbHospitals"><span class="sb-icon">🏥</span>Hospitals Registry</a>
+        <a href="#" class="sb-link" data-panel="audit" id="sbAudit"><span class="sb-icon">🔐</span>Audit Logs</a>
+        <a href="#" class="sb-link" data-panel="notifications" id="sbNotifs"><span class="sb-icon">🔔</span>Notifications<span class="notif-badge" id="notifBadge" style="display:none">0</span></a>
+        <a href="#" class="sb-link" data-panel="settings" id="sbSettings"><span class="sb-icon">⚙️</span>Settings</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main" id="dashboardMain">
+
+      <!-- OVERVIEW PANEL -->
+      <div class="panel active" id="panelOverview">
+        <div class="panel-header">
+          <h1>Analytics Command Center</h1>
+          <p class="panel-subtitle">System-wide blood donation statistics and performance metrics</p>
+        </div>
+
+        <!-- SYSTEM STATS -->
+        <div class="admin-stats-row">
+          <div class="dash-stat">
+            <div class="ds-icon">💉</div>
+            <div class="ds-num" id="statAdminDonors">—</div>
+            <div class="ds-label">Total Donors</div>
+            <div class="ds-trend up">Registered donors</div>
+          </div>
+          <div class="dash-stat">
+            <div class="ds-icon">🏥</div>
+            <div class="ds-num" id="statAdminHospitals">—</div>
+            <div class="ds-label">Partner Hospitals</div>
+            <div class="ds-trend up">Active network</div>
+          </div>
+          <div class="dash-stat">
+            <div class="ds-icon">🩸</div>
+            <div class="ds-num" id="statAdminUnits">—</div>
+            <div class="ds-label">Units Available</div>
+            <div class="ds-trend down">Live inventory</div>
+          </div>
+          <div class="dash-stat">
+            <div class="ds-icon">❤️</div>
+            <div class="ds-num" id="statAdminLives">—</div>
+            <div class="ds-label">Lives Saved</div>
+            <div class="ds-trend up">Est. (3× donations)</div>
+          </div>
+          <div class="dash-stat">
+            <div class="ds-icon">🚨</div>
+            <div class="ds-num" id="statAdminRequests">—</div>
+            <div class="ds-label">Pending Requests</div>
+            <div class="ds-trend critical" id="statAdminCritical">—</div>
+          </div>
+          <div class="dash-stat">
+            <div class="ds-icon">📅</div>
+            <div class="ds-num" id="statAdminAppts">—</div>
+            <div class="ds-label">Appointments Today</div>
+            <div class="ds-trend up">Confirmed</div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="cc-header">
+              <h3>Donations This Year</h3>
+              <select class="cc-select" id="donationsChartRange">
+                <option>This Year</option>
+                <option>Last 6 Months</option>
+                <option>Last 30 Days</option>
+              </select>
+            </div>
+            <canvas id="donationsChart" height="180"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="cc-header">
+              <h3>Blood Type Distribution</h3>
+            </div>
+            <canvas id="bloodTypeChart" height="180"></canvas>
+          </div>
+        </div>
+
+        <!-- HEATMAP -->
+        <div class="section-block" style="margin-bottom:24px">
+          <h3 class="block-title">🗺️ Blood Availability Heatmap by City</h3>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+
+        <!-- EXPIRY ALERTS -->
+        <div class="section-block">
+          <div class="block-header">
+            <h3 class="block-title">⏰ Blood Expiry Alerts</h3>
+            <span id="expiryAlertHeader" style="font-size:0.8rem;font-weight:700"></span>
+          </div>
+          <div class="bl-table-wrap">
+            <table class="bl-table">
+              <thead>
+                <tr>
+                  <th>Hospital</th><th>Blood Type</th><th>Units</th><th>Expiry Date</th><th>Days Left</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="expiryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTORY PANEL -->
+      <div class="panel" id="panelInventory">
+        <div class="panel-header">
+          <h1>Inventory Control</h1>
+          <p class="panel-subtitle">Manage blood stock across all partner hospitals</p>
+        </div>
+        <div class="inv-controls">
+          <select id="invHospitalFilter" class="inv-control-select">
+            <option value="">All Hospitals</option>
+          </select>
+          <button class="btn-primary" id="exportInventory">📤 Export CSV</button>
+          <button class="btn-primary" id="exportPDF" style="background:var(--navy)">📄 Export PDF</button>
+        </div>
+        <div class="inventory-hospital-grid" id="inventoryHospitalGrid"></div>
+      </div>
+
+      <!-- USERS PANEL -->
+      <div class="panel" id="panelUsers">
+        <div class="panel-header">
+          <h1>User Management</h1>
+          <p class="panel-subtitle">Manage all registered users across all roles</p>
+        </div>
+        <div class="inv-controls">
+          <input type="text" id="userSearch" placeholder="Search users..." class="user-search-input" />
+          <select id="roleFilter" class="inv-control-select">
+            <option value="">All Roles</option>
+            <option>donor</option><option>patient</option><option>staff</option><option>admin</option>
+          </select>
+        </div>
+        <div class="bl-table-wrap">
+          <table class="bl-table">
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Blood Type</th><th>Status</th><th>Joined</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REQUESTS PANEL -->
+      <div class="panel" id="panelRequests">
+        <div class="panel-header">
+          <h1>Blood Requests</h1>
+          <p class="panel-subtitle">Monitor and process all blood requests in the system</p>
+        </div>
+        <div class="request-filters">
+          <div class="rf-stats">
+            <span class="rf-stat critical">🔴 4 Critical</span>
+            <span class="rf-stat urgent">🟠 8 Urgent</span>
+            <span class="rf-stat planned">🟢 6 Planned</span>
+          </div>
+          <select id="reqStatusFilter" class="inv-control-select">
+            <option value="">All Status</option>
+            <option>Pending</option><option>Approved</option><option>Fulfilled</option><option>Cancelled</option>
+          </select>
+        </div>
+        <div class="bl-table-wrap">
+          <table class="bl-table">
+            <thead>
+              <tr><th>ID</th><th>Patient</th><th>Blood Type</th><th>Units</th><th>Hospital</th><th>Urgency</th><th>Status</th><th>Submitted</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="requestsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HOSPITALS PANEL -->
+      <div class="panel" id="panelHospitals">
+        <div class="panel-header">
+          <h1>Hospitals Registry</h1>
+          <p class="panel-subtitle">Manage partner hospitals and their blood bank configurations</p>
+        </div>
+        <div class="hospital-registry-grid" id="hospitalRegistryGrid"></div>
+      </div>
+
+      <!-- AUDIT LOGS PANEL -->
+      <div class="panel" id="panelAudit">
+        <div class="panel-header">
+          <h1>Audit Logs</h1>
+          <p class="panel-subtitle">Complete trail of all critical system actions for compliance</p>
+        </div>
+        <div class="audit-list" id="auditList"></div>
+      </div>
+
+      <!-- NOTIFICATIONS PANEL -->
+      <div class="panel" id="panelNotifications">
+        <div class="panel-header">
+          <h1>System Notifications</h1>
+          <p class="panel-subtitle">Configure and monitor automated alerts</p>
+        </div>
+        <div class="notif-templates" id="notifTemplates">
+          <div class="settings-card" style="margin-top: 30px; max-width: 600px;">
+            <h3>📧 Test Email Integration</h3>
+            <p style="margin-bottom: 20px; font-size: 0.9rem; opacity: 0.7;">Verify your EmailJS bridge by sending a sample alert to yourself.</p>
+            <div class="field-groups" style="display: flex; flex-direction: column; gap: 15px;">
+              <div class="field-group">
+                <label>Template Type</label>
+                <div class="field-wrap">
+                  <select id="testEmailType" class="inv-control-select" style="width: 100%;">
+                    <option value="welcome">Welcome to Family</option>
+                    <option value="confirmation">Donor Mission Confirmation</option>
+                    <option value="approval">Patient Request Approval</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Target Email (leave blank for yours)</label>
+                <div class="field-wrap">
+                  <input type="email" id="testEmailAddr" placeholder="e.g. yourname@example.com" style="width: 100%; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 12px;" />
+                </div>
+              </div>
+            </div>
+            <button class="btn-primary" style="margin-top: 20px; width: 100%; border-radius: 12px; height: 50px; font-weight: 800;" onclick="triggerTestEmail()">🚀 SEND TEST ALERT</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SETTINGS PANEL -->
+      <div class="panel" id="panelSettings">
+        <div class="panel-header">
+          <h1>System Settings</h1>
+          <p class="panel-subtitle">Configure BloodLink platform settings</p>
+        </div>
+        <div class="settings-grid" id="settingsGrid">
+          <div class="settings-card">
+            <h3>🎮 Reward Configuration</h3>
+            <div class="field-group">
+              <label>Points per Donation</label>
+              <div class="field-wrap"><input type="number" value="200" id="settingPoints" /></div>
+            </div>
+            <div class="field-group">
+              <label>Bronze Badge (min donations)</label>
+              <div class="field-wrap"><input type="number" value="1" id="settingBronze" /></div>
+            </div>
+            <div class="field-group">
+              <label>Silver Badge (min donations)</label>
+              <div class="field-wrap"><input type="number" value="5" id="settingSilver" /></div>
+            </div>
+            <div class="field-group">
+              <label>Gold Badge (min donations)</label>
+              <div class="field-wrap"><input type="number" value="10" id="settingGold" /></div>
+            </div>
+            <div class="field-group">
+              <label>Platinum Badge (min donations)</label>
+              <div class="field-wrap"><input type="number" value="15" id="settingPlatinum" /></div>
+            </div>
+            <button class="btn-primary" onclick="window.showToast('Reward settings saved!','success')">Save Settings</button>
+          </div>
+          <div class="settings-card">
+            <h3>📊 Inventory Thresholds</h3>
+            <div class="field-group">
+              <label>Low Stock Threshold (%)</label>
+              <div class="field-wrap"><input type="number" value="30" id="settingLow" /></div>
+            </div>
+            <div class="field-group">
+              <label>Critical Stock Threshold (%)</label>
+              <div class="field-wrap"><input type="number" value="10" id="settingCrit" /></div>
+            </div>
+            <div class="field-group">
+              <label>Blood Expiry Alert (days before)</label>
+              <div class="field-wrap"><input type="number" value="3" id="settingExpiry" /></div>
+            </div>
+            <div class="field-group">
+              <label>Donor Cooldown Period (days)</label>
+              <div class="field-wrap"><input type="number" value="90" id="settingCooldown" /></div>
+            </div>
+            <button class="btn-primary" onclick="window.showToast('Inventory settings saved!','success')">Save Settings</button>
+          </div>
+          <div class="settings-card">
+            <h3>🔔 Notification Settings</h3>
+            <div class="toggle-item">
+              <div><strong>Email Notifications</strong><p>Send automated emails for requests and reminders</p></div>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="toggle-item">
+              <div><strong>SMS Notifications</strong><p>Send SMS alerts via Twilio for urgent requests</p></div>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="toggle-item">
+              <div><strong>Low Stock Alerts</strong><p>Alert hospital staff when stock is low</p></div>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="toggle-item">
+              <div><strong>Expiry Alerts</strong><p>Alert 3 days before blood unit expiry</p></div>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-track"></span></label>
+            </div>
+            <button class="btn-primary" onclick="window.showToast('Notification settings saved!','success')">Save Settings</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

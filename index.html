@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodLink — Blood Donation Management System</title>
+  <meta name="description" content="BloodLink connects donors, patients, and hospitals for real-time blood availability, smart matching, and life-saving coordination." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <script src="js/api.js"></script>
+  <script src="js/global.js"></script>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-drop">🩸</span>
+        <span class="logo-text">Blood<span class="logo-accent">Link</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+
+
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline-sm">Sign In</a>
+        <a href="register.html" class="btn-primary-sm">Register</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-blob blob-1"></div>
+      <div class="hero-blob blob-2"></div>
+      <div class="hero-blob blob-3"></div>
+      <canvas id="particleCanvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Live System Active — Real-Time Blood Network</span>
+      </div>
+      <h1 class="hero-title">
+        Every Drop<br />
+        <span class="title-highlight">Saves a Life.</span>
+      </h1>
+      <p class="hero-subtitle">
+        BloodLink connects blood donors, patients, and hospitals in real-time.
+        Schedule donations and track your life-saving impact — all in one place.
+      </p>
+      <div class="hero-cta">
+        <a href="register.html" class="btn-hero-primary" id="heroRegisterBtn">
+          <span>Start Saving Lives</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+      </div>
+      <!-- Live Stats -->
+
+  </section>
+
+  <!-- BLOOD TYPE AVAILABILITY STRIP -->
+
+
+
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="howItWorks">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Simple Process</span>
+        <h2 class="section-title">How BloodLink Works</h2>
+        <p class="section-subtitle">Three steps to save a life</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" id="step1">
+          <div class="step-number">01</div>
+          <div class="step-icon">🩺</div>
+          <h3>Register & Get Checked</h3>
+          <p>Create your donor profile, complete a quick eligibility check, and set your blood type. Our AI instantly verifies your eligibility.</p>
+          <a href="register.html" class="step-link">Register Free →</a>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card" id="step2">
+          <div class="step-number">02</div>
+          <div class="step-icon">📅</div>
+          <h3>Book an Appointment</h3>
+          <p>Browse nearby partner hospitals, check available slots, and book your donation appointment in under 2 minutes.</p>
+          <a href="register.html" class="step-link">Find a Hospital →</a>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card" id="step3">
+          <div class="step-number">03</div>
+          <div class="step-icon">🏆</div>
+          <h3>Donate & Earn Rewards</h3>
+          <p>Donate blood, earn points, unlock badges, and watch your impact grow. Every donation saves up to 3 lives.</p>
+          <a href="donor-dashboard.html" class="step-link">See Rewards →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SHOWCASE -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Platform Features</span>
+        <h2 class="section-title">Built for Every Stakeholder</h2>
+        <p class="section-subtitle">Tailored experiences for donors, patients, hospitals, and administrators</p>
+      </div>
+      <div class="features-tabs">
+        <button class="feature-tab active" data-tab="donor" id="tabDonor">For Donors</button>
+        <button class="feature-tab" data-tab="patient" id="tabPatient">For Patients</button>
+        <button class="feature-tab" data-tab="hospital" id="tabHospital">For Hospitals</button>
+        <button class="feature-tab" data-tab="admin" id="tabAdmin">For Admins</button>
+      </div>
+      <div class="feature-panels">
+        <div class="feature-panel active" id="panelDonor">
+          <div class="panel-features">
+            <div class="panel-feature"><span class="pf-icon">✅</span><div><strong>AI Eligibility Check</strong><p>Instant assessment based on your health data and donation history</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">🏅</span><div><strong>Gamified Rewards</strong><p>Earn points, unlock Bronze to Platinum badges, climb the leaderboard</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">📊</span><div><strong>Donation Timeline</strong><p>Visual impact stats — units donated, lives saved, streaks</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">📅</span><div><strong>Smart Scheduling</strong><p>Calendar-based booking with automated reminders and rescheduling</p></div></div>
+          </div>
+          <div class="panel-preview">
+            <div class="preview-card donor-preview">
+              <div class="preview-header">Donor Dashboard</div>
+              <div class="preview-badge-row">
+                <span class="mini-badge gold">🥇 Gold Donor</span>
+                <span class="mini-badge">2,400 pts</span>
+              </div>
+              <div class="preview-stats">
+                <div class="ps"><span class="ps-n">12</span><span class="ps-l">Donations</span></div>
+                <div class="ps"><span class="ps-n">36</span><span class="ps-l">Lives Saved</span></div>
+                <div class="ps"><span class="ps-n">8</span><span class="ps-l">Day Streak</span></div>
+              </div>
+              <div class="preview-progress">
+                <div class="pp-label">Next: Platinum Badge</div>
+                <div class="pp-bar"><div class="pp-fill" style="width:75%"></div></div>
+                <div class="pp-sub">75% to Platinum</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-panel" id="panelPatient">
+          <div class="panel-features">
+            <div class="panel-feature"><span class="pf-icon">🔍</span><div><strong>Real-Time Search</strong><p>Find available blood by type and location instantly</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">🗺️</span><div><strong>Hospital Map</strong><p>Interactive map showing blood availability at hospitals near you</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">🚨</span><div><strong>Urgent Requests</strong><p>Submit critical requests that auto-notify nearby eligible donors</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">📋</span><div><strong>Request Tracking</strong><p>Real-time status updates: Pending → Approved → Fulfilled</p></div></div>
+          </div>
+          <div class="panel-preview">
+            <div class="preview-card patient-preview">
+              <div class="preview-header">Blood Request</div>
+              <div class="preview-form-row"><span class="pf-label">Blood Type</span><span class="pf-val bt-badge">O−</span></div>
+              <div class="preview-form-row"><span class="pf-label">Units Needed</span><span class="pf-val">3 Units</span></div>
+              <div class="preview-form-row"><span class="pf-label">Urgency</span><span class="pf-val urgent-badge">🔴 Critical</span></div>
+              <div class="preview-status-track">
+                <div class="pst-step done">Submitted</div>
+                <div class="pst-line done"></div>
+                <div class="pst-step active">Processing</div>
+                <div class="pst-line"></div>
+                <div class="pst-step">Approved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-panel" id="panelHospital">
+          <div class="panel-features">
+            <div class="panel-feature"><span class="pf-icon">📦</span><div><strong>Inventory Management</strong><p>Real-time unit tracking with auto-sync on donations and requests</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">⏰</span><div><strong>Expiry Alerts</strong><p>Automated warnings for blood units approaching expiration</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">🗓️</span><div><strong>Slot Management</strong><p>Control appointment availability and manage walk-in donors</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">📤</span><div><strong>Reports Export</strong><p>Download inventory reports in CSV or PDF format</p></div></div>
+          </div>
+          <div class="panel-preview">
+            <div class="preview-card hospital-preview">
+              <div class="preview-header">Inventory Dashboard</div>
+              <div class="inv-row"><span class="inv-type">A+</span><div class="inv-bar-wrap"><div class="inv-bar" style="width:85%"></div></div><span class="inv-units">2,341</span></div>
+              <div class="inv-row"><span class="inv-type">B−</span><div class="inv-bar-wrap"><div class="inv-bar critical" style="width:12%"></div></div><span class="inv-units critical-text">88</span></div>
+              <div class="inv-row"><span class="inv-type">O+</span><div class="inv-bar-wrap"><div class="inv-bar" style="width:95%"></div></div><span class="inv-units">3,102</span></div>
+              <div class="inv-row"><span class="inv-type">O−</span><div class="inv-bar-wrap"><div class="inv-bar warning" style="width:22%"></div></div><span class="inv-units warning-text">156</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-panel" id="panelAdmin">
+          <div class="panel-features">
+            <div class="panel-feature"><span class="pf-icon">📈</span><div><strong>Analytics Command Center</strong><p>System-wide stats, donation heatmaps, and shortage forecasting</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">👥</span><div><strong>User Management</strong><p>Activate, deactivate, and manage all user accounts across roles</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">🔐</span><div><strong>Audit Logs</strong><p>Full trail of all critical system actions for compliance</p></div></div>
+            <div class="panel-feature"><span class="pf-icon">🔔</span><div><strong>Notification Templates</strong><p>Customize SMS and email notification content</p></div></div>
+          </div>
+          <div class="panel-preview">
+            <div class="preview-card admin-preview">
+              <div class="preview-header">System Analytics</div>
+              <div class="analytics-mini">
+                <div class="am-stat"><span class="am-n">48,291</span><span class="am-l">Total Donors</span></div>
+                <div class="am-stat"><span class="am-n am-green">+234</span><span class="am-l">This Week</span></div>
+              </div>
+              <div class="mini-chart">
+                <div class="mc-bar" style="height:40%"></div>
+                <div class="mc-bar" style="height:65%"></div>
+                <div class="mc-bar" style="height:50%"></div>
+                <div class="mc-bar" style="height:80%"></div>
+                <div class="mc-bar" style="height:60%"></div>
+                <div class="mc-bar active" style="height:95%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- IMPACT COUNTER -->
+
+
+
+
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">🩸 Blood<span>Link</span></div>
+          <p>Connecting donors, patients, and hospitals in real-time. Every drop saves a life.</p>
+
+        </div>
+        <div class="footer-links-col">
+          <h4>Platform</h4>
+
+          <a href="register.html">Donate Blood</a>
+          <a href="register.html">Request Blood</a>
+          <a href="donor-dashboard.html">Donor Dashboard</a>
+        </div>
+
+
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BloodLink. All rights reserved. Built with ❤️ to save lives.</span>
+        <span class="footer-version">v1.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

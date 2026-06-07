@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Blood — BloodLink</title>
+  <meta name="description" content="Submit an urgent blood request. BloodLink notifies nearby donors and hospitals in real-time for critical cases." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/request.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-drop">🩸</span>
+        <span class="logo-text">Blood<span class="logo-accent">Link</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+
+
+
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline-sm">Sign In</a>
+        <a href="register.html" class="btn-primary-sm">Register</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="request-page">
+    <div class="request-hero">
+      <div class="container">
+
+        <h1>Request Blood Now</h1>
+        <p>Your request is broadcast to all matching donors and hospitals in real-time. Critical requests are prioritized.</p>
+      </div>
+    </div>
+
+    <div class="container request-layout">
+      <!-- FORM -->
+      <div class="request-form-wrap">
+        <!-- URGENCY SELECTOR -->
+        <div class="urgency-selector">
+          <h3>Urgency Level</h3>
+          <div class="urgency-options">
+            <label class="urgency-card" data-level="critical">
+              <input type="radio" name="urgency" value="critical" />
+              <div class="uc-icon">🔴</div>
+              <div class="uc-title">Critical</div>
+              <div class="uc-desc">Life-threatening emergency, immediate need</div>
+            </label>
+            <label class="urgency-card selected" data-level="urgent">
+              <input type="radio" name="urgency" value="urgent" checked />
+              <div class="uc-icon">🟠</div>
+              <div class="uc-title">Urgent</div>
+              <div class="uc-desc">Needed within 24 hours</div>
+            </label>
+            <label class="urgency-card" data-level="planned">
+              <input type="radio" name="urgency" value="planned" />
+              <div class="uc-icon">🟢</div>
+              <div class="uc-title">Planned</div>
+              <div class="uc-desc">Scheduled surgery or treatment</div>
+            </label>
+          </div>
+        </div>
+
+        <form id="requestForm" novalidate>
+          <!-- PATIENT INFO -->
+          <div class="form-section">
+            <h3 class="fs-title">Patient Information</h3>
+            <div class="req-row">
+              <div class="field-group">
+                <label for="reqPatientName">Patient Name *</label>
+                <div class="field-wrap"><input type="text" id="reqPatientName" placeholder="Full name" required /></div>
+              </div>
+              <div class="field-group">
+                <label for="reqContactName">Your Name (Requester) *</label>
+                <div class="field-wrap"><input type="text" id="reqContactName" placeholder="Your full name" required /></div>
+              </div>
+            </div>
+            <div class="req-row">
+              <div class="field-group">
+                <label for="reqPhone">Contact Number *</label>
+                <div class="field-wrap"><input type="tel" id="reqPhone" placeholder="+91 98765 43210" required /></div>
+              </div>
+              <div class="field-group">
+                <label for="reqRelation">Relation to Patient</label>
+                <div class="field-wrap">
+                  <select id="reqRelation">
+                    <option>Self</option><option>Parent</option><option>Spouse</option>
+                    <option>Child</option><option>Sibling</option><option>Other</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOOD REQUIREMENT -->
+          <div class="form-section">
+            <h3 class="fs-title">Blood Requirement</h3>
+            <div class="req-row">
+              <div class="field-group">
+                <label>Blood Type Required *</label>
+                <div class="blood-type-picker" id="bloodTypePicker">
+                  <button type="button" class="btp-btn" data-bt="A+">A+</button>
+                  <button type="button" class="btp-btn" data-bt="A-">A−</button>
+                  <button type="button" class="btp-btn" data-bt="B+">B+</button>
+                  <button type="button" class="btp-btn selected" data-bt="O+">O+</button>
+                  <button type="button" class="btp-btn" data-bt="O-">O−</button>
+                  <button type="button" class="btp-btn" data-bt="B-">B−</button>
+                  <button type="button" class="btp-btn" data-bt="AB+">AB+</button>
+                  <button type="button" class="btp-btn" data-bt="AB-">AB−</button>
+                </div>
+                <input type="hidden" id="reqBloodType" value="O+" />
+              </div>
+              <div class="field-group">
+                <label for="reqUnits">Units Required *</label>
+                <div class="units-picker">
+                  <button type="button" class="up-btn" id="unitsDown">−</button>
+                  <div class="units-display" id="unitsDisplay">1</div>
+                  <button type="button" class="up-btn" id="unitsUp">+</button>
+                  <span class="up-label">unit(s)</span>
+                </div>
+                <input type="hidden" id="reqUnits" value="1" />
+              </div>
+            </div>
+            <div class="req-row">
+              <div class="field-group">
+                <label for="reqNeededBy">Needed By</label>
+                <div class="field-wrap"><input type="datetime-local" id="reqNeededBy" /></div>
+              </div>
+              <div class="field-group">
+                <label for="reqPurpose">Purpose</label>
+                <div class="field-wrap">
+                  <select id="reqPurpose">
+                    <option>Surgery</option><option>Accident/Trauma</option>
+                    <option>Cancer Treatment</option><option>Dialysis</option>
+                    <option>Childbirth</option><option>Anemia</option><option>Other</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HOSPITAL -->
+          <div class="form-section">
+            <h3 class="fs-title">Hospital / Location</h3>
+            <div class="req-row">
+              <div class="field-group">
+                <label for="reqHospital">Preferred Hospital</label>
+                <div class="field-wrap">
+                  <select id="reqHospital">
+                    <option value="">Any Available Hospital</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="reqCity">City *</label>
+                <div class="field-wrap">
+                  <select id="reqCity">
+                    <option value="">Select City</option>
+                    <option>Delhi</option><option>Mumbai</option><option>Bangalore</option>
+                    <option>Chennai</option><option>Gurugram</option><option>Chandigarh</option><option>Puducherry</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="reqNotes">Additional Notes</label>
+              <div class="field-wrap" style="display:block">
+                <textarea id="reqNotes" rows="3" placeholder="Any specific requirements, medical conditions, or additional info..." style="width:100%;padding:12px 14px;background:var(--warm-white);border:1.5px solid var(--border);border-radius:var(--radius-md);font-family:var(--font-body);font-size:0.92rem;color:var(--text-primary);outline:none;resize:vertical;transition:var(--transition-fast)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- MULTI-HOSPITAL BROADCAST -->
+          <div class="broadcast-option">
+            <div class="bo-icon">📡</div>
+            <div class="bo-content">
+              <strong>Multi-Hospital Broadcast</strong>
+              <p>Automatically broadcast your request to all partner hospitals in your city simultaneously. First-available hospital responds.</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="broadcastToggle" checked />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit-request" id="submitRequest">
+            <span id="reqBtnText">🚨 Submit Blood Request</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="request-sidebar">
+
+
+
+
+
+
+
+
+        <!-- ACTIVE REQUESTS -->
+        <div class="rsidebar-card">
+          <h3>📋 Recent Requests Near You</h3>
+          <div class="recent-requests" id="recentRequests"></div>
+        </div>
+
+        <!-- WHAT HAPPENS NEXT -->
+        <div class="rsidebar-card what-next">
+          <h3>⚡ What Happens Next?</h3>
+          <div class="wn-steps">
+            <div class="wn-step">
+              <span class="wns-num">1</span>
+              <div>
+                <strong>Instant Broadcast</strong>
+                <p>Your request is sent to all matching donors and hospitals in real-time</p>
+              </div>
+            </div>
+            <div class="wn-step">
+              <span class="wns-num">2</span>
+              <div>
+                <strong>Donor Notification</strong>
+                <p>Eligible nearby donors receive SMS and push notifications immediately</p>
+              </div>
+            </div>
+            <div class="wn-step">
+              <span class="wns-num">3</span>
+              <div>
+                <strong>Hospital Response</strong>
+                <p>First hospital with available blood accepts and responds to you</p>
+              </div>
+            </div>
+            <div class="wn-step">
+              <span class="wns-num">4</span>
+              <div>
+                <strong>Confirmation</strong>
+                <p>You receive an SMS and email confirmation with pickup details</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal" style="display:none">
+    <div class="modal-box" style="max-width:480px;text-align:center;padding:48px 36px">
+      <div style="font-size:4rem;margin-bottom:20px">✅</div>
+      <h2 style="color:var(--navy);margin-bottom:12px">Request Submitted!</h2>
+      <p style="color:var(--text-secondary);margin-bottom:8px">Your blood request has been broadcast to <strong id="matchCount">12</strong> eligible donors and <strong>8</strong> partner hospitals.</p>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:28px">Request ID: <strong id="reqId">BL-2026-XXXX</strong></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="patient-dashboard.html" class="btn-primary">Track Request →</a>
+        <button onclick="document.getElementById('successModal').style.display='none'" class="btn-directions" style="cursor:pointer">Submit Another</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/request.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLink ER Diagram</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f4f9; display: flex; flex-direction: column; align-items: center; }
+        .mermaid-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 1200px; overflow-x: auto; }
+        h1 { color: #333; }
+        p { color: #666; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>BloodLink Database ER Diagram</h1>
+    <p>Below is the detailed Entity-Relationship diagram for your hospital dashboard application. You can right-click the image to save it or take a screenshot.</p>
+    
+    <div class="mermaid-container">
+        <pre class="mermaid">
+        erDiagram
+            HOSPITALS ||--o{ USERS : "employs/associated_with"
+            USERS ||--|| DONORS : "can_be"
+            USERS ||--o{ BLOOD_REQUESTS : "makes"
+            USERS ||--o{ NOTIFICATIONS : "receives"
+            USERS ||--o{ AUDIT_LOGS : "generates"
+            HOSPITALS ||--o{ BLOOD_EXPIRY : "tracks"
+            HOSPITALS ||--o{ BLOOD_INVENTORY : "maintains"
+            HOSPITALS ||--o{ BLOOD_REQUESTS : "receives/fulfills"
+            HOSPITALS ||--o{ DONATIONS : "hosts"
+            HOSPITALS ||--o{ APPOINTMENTS : "schedules"
+            DONORS ||--o{ REWARDS : "earns"
+            DONORS ||--o{ DONATIONS : "makes"
+            DONORS ||--o{ APPOINTMENTS : "books"
+
+            USERS {
+                int id PK
+                string name
+                string email UK
+                string phone
+                string password_hash
+                string role
+                int hospital_id FK
+                string display_name
+                int onboarding_complete
+                int is_active
+                datetime created_at
+                datetime updated_at
+            }
+
+            DONORS {
+                int id PK
+                int user_id FK "UK"
+                string blood_type
+                date dob
+                string gender
+                string city
+                string medical_history
+                date last_donation_date
+                int points
+                string badge_tier
+                int total_donations
+                int is_eligible
+                datetime created_at
+            }
+
+            HOSPITALS {
+                int id PK
+                string name
+                string address
+                string city
+                string state
+                float lat
+                float lng
+                string phone
+                string email
+                string operating_hours
+                int is_active
+                datetime created_at
+            }
+
+            BLOOD_INVENTORY {
+                int id PK
+                int hospital_id FK
+                string blood_type
+                int units_available
+                datetime last_updated
+            }
+
+            BLOOD_REQUESTS {
+                int id PK
+                int patient_user_id FK
+                string patient_name
+                string contact_name
+                string phone
+                string blood_type
+                int units_needed
+                string urgency
+                string purpose
+                int hospital_id FK
+                string city
+                string notes
+                string status
+                int broadcast
+                int matched_donors
+                datetime created_at
+                datetime updated_at
+            }
+
+            DONATIONS {
+                int id PK
+                int donor_id FK
+                int hospital_id FK
+                string blood_type
+                int units
+                date donation_date
+                string status
+                int points_earned
+                string notes
+                datetime created_at
+            }
+
+            APPOINTMENTS {
+                int id PK
+                int donor_id FK
+                int hospital_id FK
+                date appointment_date
+                time appointment_time
+                string status
+                string notes
+                datetime created_at
+            }
+
+            REWARDS {
+                int id PK
+                int donor_id FK
+                int points_earned
+                string reason
+                datetime earned_at
+            }
+
+            BLOOD_EXPIRY {
+                int id PK
+                int hospital_id FK
+                string blood_type
+                int units
+                date expiry_date
+                string bag_id
+                datetime created_at
+            }
+
+            NOTIFICATIONS {
+                int id PK
+                int user_id FK
+                string type
+                string title
+                string message
+                int is_read
+                datetime sent_at
+            }
+
+            AUDIT_LOGS {
+                int id PK
+                int user_id FK
+                string action
+                string entity
+                int entity_id
+                string detail
+                datetime created_at
+            }
+        </pre>
+    </div>
+
+    <!-- Load Mermaid.js -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>

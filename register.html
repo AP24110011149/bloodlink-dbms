@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — BloodLink</title>
+  <meta name="description" content="Join BloodLink as a donor or patient. Free registration in under 2 minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+
+  <script src="js/api.js"></script>
+  <script src="js/global.js"></script>
+</head>
+<body class="auth-page">
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-drop">🩸</span>
+        <span class="logo-text">Blood<span class="logo-accent">Link</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+
+
+
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline-sm">Sign In</a>
+        <a href="register.html" class="btn-primary-sm active">Register</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="register-layout">
+    <div class="register-header">
+      <h1>Join BloodLink</h1>
+      <p>Create your account and start saving lives — it only takes 2 minutes.</p>
+    </div>
+
+    <!-- ROLE SELECTOR (Admin & Staff Removed for Security) -->
+    <div class="role-selector" id="roleSelector">
+      <label class="role-card selected" data-role="donor">
+        <input type="radio" name="role" value="donor" checked />
+        <div class="role-icon">💉</div>
+        <div class="role-name">Donor</div>
+      </label>
+      <label class="role-card" data-role="patient">
+        <input type="radio" name="role" value="patient" />
+        <div class="role-icon">🏥</div>
+        <div class="role-name">Patient</div>
+      </label>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="register-form">
+      <form id="registerForm" novalidate>
+        <div class="form-row">
+          <div class="field-group">
+            <label for="regName">Full Name *</label>
+            <div class="field-wrap">
+              <input type="text" id="regName" placeholder="Rahul Sharma" required />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="regEmail">Email Address *</label>
+            <div class="field-wrap">
+              <input type="email" id="regEmail" name="email" autocomplete="email" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="regPhone">Phone Number</label>
+            <div class="field-wrap">
+              <input type="tel" id="regPhone" placeholder="+91 98765 43210" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="regPassword">Password *</label>
+            <div class="field-wrap">
+              <input type="password" id="regPassword" name="password" autocomplete="new-password" placeholder="Min. 8 characters" required autocomplete="new-password" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="regConfirmPassword">Confirm Password *</label>
+            <div class="field-wrap">
+              <input type="password" id="regConfirmPassword" placeholder="Repeat password" required />
+            </div>
+          </div>
+          <div class="field-group" id="bloodTypeField">
+            <label for="regBloodType">Blood Type *</label>
+            <div class="field-wrap">
+              <select id="regBloodType">
+                <option value="">Select Blood Type</option>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option>
+                <option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="regGender">Gender</label>
+            <div class="field-wrap">
+              <select id="regGender">
+                <option value="">Select Gender</option>
+                <option>Male</option><option>Female</option>
+                <option>Non-Binary</option><option>Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="regDob">Date of Birth</label>
+            <div class="field-wrap">
+              <input type="date" id="regDob" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="regCity">City</label>
+            <div class="field-wrap">
+              <input type="text" id="regCity" placeholder="New Delhi" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Priority</label>
+            <div class="field-wrap">
+              <input type="text" value="Standard" readonly style="background:#f8fafc" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group form-row full" id="medHistoryField">
+          <label for="regMedHistory">Medical Conditions (optional)</label>
+          <div class="field-wrap" style="display:block">
+            <textarea id="regMedHistory" rows="2" placeholder="e.g., None / Diabetes (specify type) / Hypertension" style="width:100%;padding:12px 14px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-md);font-family:var(--font-body);font-size:0.92rem;color:var(--text-primary);outline:none;resize:vertical;transition:var(--transition-fast)"></textarea>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="agreeTerms" required />
+            I agree to the <a href="terms.html" target="_blank" style="color:var(--red-primary)">Terms of Service</a> and <a href="terms.html" target="_blank" style="color:var(--red-primary)">Privacy Policy</a>
+          </label>
+        </div>
+
+
+        <!-- CUSTOM CAPTCHA -->
+        <div class="custom-captcha-container">
+          <label for="captchaInput">Enter verification code</label>
+          <div class="captcha-flex">
+            <canvas id="captchaCanvas" width="150" height="50"></canvas>
+            <button type="button" id="refreshCaptcha" class="btn-refresh">↻</button>
+          </div>
+          <div class="field-wrap">
+            <input type="text" id="captchaInput" placeholder="Type letters/numbers" required />
+          </div>
+        </div>
+
+        <button type="submit" class="register-submit" id="registerSubmit">
+            Create My Account — Free
+        </button>
+      </form>
+    </div>
+
+    <p class="auth-switch" style="margin-top:20px;text-align:center">
+      Already have an account? <a href="login.html">Sign In →</a>
+    </p>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
